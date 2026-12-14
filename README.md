@@ -1,6 +1,6 @@
 <p align="center"><img src="./images/researchssh.png" width="48" alt=""></p>
 <h1 align="center">ResearchSSH</h1>
-<p align="center"><strong>为计算化学家设计的软件</strong><br>Software designed for computational chemists.</p>
+<p align="center"><strong>为计算化学家设计的SSH软件</strong><br>Software designed for computational chemists.</p>
 <p align="center"><a href="https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe"><b>免费下载 Windows 版</b></a> · <a href="./GUIDE.md">中文使用指南</a> · <a href="./README.en.md">English</a> · <a href="./GUIDE.en.md">User guide</a></p>
 
 ResearchSSH 是一款面向科研集群的 Windows SSH 客户端。在同一个窗口里，你可以**查看可用队列与计算资源**、**用曲线跟踪每个 VASP 任务的进度**，也可以**拖放文件快速上传和下载**。
