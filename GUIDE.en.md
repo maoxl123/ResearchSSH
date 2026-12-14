@@ -4,7 +4,7 @@
 
 **The Windows application and installer use Simplified Chinese.** This guide pairs English instructions with the Chinese labels you will see on screen.
 
-This release supports SSH terminals, file transfers and Slurm or LSF queue queries. Calculation monitoring is available for **VASP only**. To get started, choose a running VASP calculation. Have your SSH login details and the directory containing `OUTCAR` or `OSZICAR` ready. A scheduler job ID is optional.
+Once connected, select a **server name** to see which queues and resources are available, **任务中心** (Task Center) to view progress plots for individual calculations, or **文件** (Files) to drag files between your computer and the cluster. SSH, file transfers and queue queries work independently. This release parses calculation output for **VASP**.
 
 ## 1. Install or upgrade
 
@@ -21,7 +21,19 @@ Before upgrading, save your edits, wait for transfers to finish and check that n
 3. Under **作业调度系统** (Job scheduler), select Slurm or LSF. For log monitoring alone, choose **关闭队列查询，仅监控目录日志** (Disable queue queries and monitor log files only).
 4. Click **保存并连接** (Save and connect). Verify the SHA-256 host key fingerprint against a trusted reference from your cluster administrator before accepting it. Verify the jump host and destination separately. If a saved fingerprint changes, stop and check with the administrator.
 
-A terminal opens when you connect. Use the plug icon to connect or disconnect. Select the server name to inspect queues, nodes and CPU resources. If your site permits it, enable GPU or DCU queries for the connected host under **服务器设置 → 采集设置与主机信任** (Server settings → Data collection and host trust).
+A terminal opens when you connect. Use the plug icon to connect or disconnect.
+
+### Choose a queue for your job
+
+1. Select **全部服务器** (All servers) to compare connected clusters. Click a server name to inspect its Slurm partitions or LSF queues.
+2. Check the queue status. **开放提交** means the queue accepts submissions and scheduling is active. **仅排队** means it accepts jobs but is currently holding them in the queue.
+3. Match your job’s requirements to idle nodes, cores per node and the available and total CPU and GPU counts. If your job needs an entire 64-core node, look for an idle node of that size. A total of 64 free CPUs spread across several nodes may not meet the requirement.
+
+Click a queue name to see its jobs. The server overview counts shared nodes once. Check the timestamp on **缓存** (cached) figures. **未知** means a reliable figure is unavailable. Account permissions, quotas and scheduling policies still apply.
+
+If your site permits it, enable GPU or DCU queries under **服务器设置 → 采集设置与主机信任** (Server settings → Data collection and host trust). This shows device usage on the connected SSH host. The queue table shows what the scheduler can allocate across the cluster.
+
+![Queue status, node sizes and available resources on a simulated cluster](./images/queues-resources.png)
 
 ## 3. Prepare files and submit a calculation
 
@@ -35,7 +47,11 @@ Click **文件** (Files) at the top right. Double-click a folder, or enter an ab
 | Move remote files | Drag the selection to a highlighted remote folder or **上级目录** (Parent directory). The pointer changes to a move cursor. Press `Esc` to cancel. |
 | Download results | Drag the selection out of the application window. A blue download arrow appears beside the pointer. Drop on empty space in a local folder window to save there, or on a subfolder icon to save inside that subfolder. |
 
-Downloads open **传输队列** (Transfer queue) at the bottom. Drag its top edge to resize it. Completed, failed, cancelled and skipped entries disappear after 60 seconds. Failed transfers with partial data remain available under **可续传** (Resumable). After a disconnect, reconnect and select **校验续传** (Verify and resume).
+**Download a set of results.** Click the folder icon on a task row to open the calculation directory. Select files such as `CONTCAR` and `OUTCAR`, then drag them to the local destination folder. Downloads open **传输队列** (Transfer queue) at the bottom. Drag its top edge to resize it.
+
+![Terminal and remote file manager open in the same simulated calculation directory](./images/terminal-files.png)
+
+When transferring a single regular file of at least 8 MiB, you can select **暂停** (Pause) once the first writes are confirmed. Reconnect and select **校验续传** (Verify and resume) to continue. Completed, failed, cancelled and skipped entries disappear after 60 seconds. Failed transfers with partial data remain accessible under **可续传** (Resumable).
 
 Submit the job in the terminal using your cluster's normal procedure. Keep the job ID returned by the scheduler. Use `Ctrl+Shift+C` and `Ctrl+Shift+V` to copy and paste. `Ctrl+C` sends an interrupt to the remote foreground process.
 
@@ -48,6 +64,10 @@ Submit the job in the terminal using your cluster's normal procedure. Keep the j
 **监控** (Monitored) lists the directories you added, sorted by descending job ID by default. Click a parent job to expand its directories or array elements. **在算** (Running) and **排队** (Queued) include jobs from all accounts visible to you. Each list counts a parent job once. An array with both running and waiting elements can appear in both lists.
 
 ### Assess VASP progress
+
+Click a task name to open **进展** (Progress). Switch between **最大力** (Maximum force), **能量** (Energy) and **电子收敛** (Electronic convergence). In the simulated Pt(111) · CO calculation below, the maximum force has fallen from 0.864 to 0.042 eV/Å over 25 ionic steps. It is still above the 0.03 eV/Å target. The plot shows the downward trend despite occasional increases.
+
+![Monitored jobs and the maximum force for the selected relaxation](./images/vasp-monitor.png)
 
 | Calculation | What to check first |
 | --- | --- |
@@ -74,7 +94,6 @@ If you resubmit in the same directory, open **更多任务操作 → 编辑任�
 ## 6. Settings and troubleshooting
 
 Open **设置** (Settings) at the bottom right to check the version, adjust the theme and terminal font, or toggle completion notifications. **导出配置** (Export configuration) saves connection and task settings without credentials. After importing, supply credentials and verify the host fingerprints again.
-
 
 | Problem | First checks |
 | --- | --- |

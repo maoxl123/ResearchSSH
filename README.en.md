@@ -3,33 +3,37 @@
 <p align="center"><strong>Software designed for computational chemists.</strong></p>
 <p align="center"><a href="https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe"><b>Free download for Windows</b></a> · <a href="./GUIDE.en.md">User guide</a> · <a href="./README.md">中文</a> · <a href="./GUIDE.md">中文指南</a></p>
 
-ResearchSSH brings SSH terminals, remote files and a cluster job queue into one window. Select a running VASP calculation to see how close the maximum force is to the convergence threshold and how long each electronic step takes.
+ResearchSSH is a Windows SSH client for research clusters. In one window, you can **find queues with available resources**, **see progress plots for individual jobs** and **drag files between your computer and the cluster**.
 
-**v1.7.12** · Windows 10 / 11 x64 · Simplified Chinese interface and installer · VASP-only calculation monitoring
+**v1.7.12** · Windows 10 / 11 x64 · Simplified Chinese interface and installer · Free to download and use
 
-![Four simulated VASP jobs with the maximum force plotted against ionic step](./images/vasp-monitor.png)
+## Find a queue with room for your job
 
-In this example, the first relaxation has completed 25 ionic steps. The maximum force is 0.042 eV/Å, still above the 0.03 eV/Å threshold. The latest electronic step took 3.42 seconds, close to the five-step average of 3.48 seconds.
+Compare clusters under **全部服务器** (All servers), then select one to see its Slurm partitions or LSF queues. Check which queues accept submissions, how many nodes are idle, how many cores each node has and how many CPUs and GPUs are available. Click a queue name to view its jobs.
 
-## Follow your first calculation
+In the example below, `short` and `debug` each have 64 CPUs available. On `short`, those CPUs are spread across two 32-core nodes. On `debug`, one 64-core node is idle. Of the two queues, only `debug` has the right node size for a job that needs 64 cores on a single node.
 
-1. [Download the installer](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe). Open ResearchSSH and select **新建连接** (New connection). Enter your cluster details and verify the host fingerprint with your administrator.
-2. Open **任务中心 → 添加任务** (Task Center → Add task). Select the server and the directory where VASP writes `OUTCAR` or `OSZICAR`. You can also link a Slurm or LSF job ID.
-3. Select **加入监控** (Start monitoring), then click the task name to inspect the run. For multiple calculations, scan a parent directory and select the runs you want to follow.
+![Queue status, idle nodes and available CPU and GPU resources on a simulated cluster](./images/queues-resources.png)
 
-Submit jobs in the terminal as usual. Monitoring reads existing output. You need your own authorized access to a VASP installation.
+## Follow each calculation with progress plots
 
-## What to check
+The running and queued counts cover jobs visible to your account. The monitoring list shows only the calculations you add. Click a task to open its plots while keeping the other jobs in view.
 
-| Question | Where to look |
-| --- | --- |
-| Is a relaxation approaching convergence? | Inspect the maximum force, threshold and energy changes. Confirm the outcome in the VASP output. |
-| Why is a single-point calculation taking longer? | Check electronic convergence, the step count and recent step times. |
-| How far has a molecular dynamics run progressed? | Follow temperature, simulated time and completed steps. |
-| Is a job still queued? | Running and queued counts include jobs visible to your account. Your monitoring list contains only runs you added. |
-| How do I check the underlying files? | Open the terminal or file manager from a task row. Inspect logs, download results or compare runs and export a CSV. |
+This release visualizes **VASP** calculations. Compare maximum force with the convergence threshold during a relaxation, check electronic convergence and step times for a single-point calculation, or track temperature and simulated time during molecular dynamics. Once runs finish, compare their settings, curves and results and export a CSV.
 
-![Dark terminal and SFTP file manager with simulated Slurm and VASP output](./images/terminal-files.png)
+![Four VASP jobs with the maximum force curve for the selected calculation](./images/vasp-monitor.png)
+
+In this example, the maximum force for Pt(111) · CO has fallen from 0.864 to 0.042 eV/Å over 25 ionic steps. It remains above the 0.03 eV/Å target. The latest electronic step took 3.42 seconds.
+
+## Drag files straight to their destination
+
+- **Upload inputs.** Drag `INCAR`, `POSCAR` or an entire calculation folder from your computer into the remote file manager.
+- **Download results.** Click the folder icon on a task row, select `CONTCAR` and `OUTCAR`, then drop them into the local folder of your choice. You can also download whole directories.
+- **Follow the terminal.** After changing directories in the terminal, click the crosshair in the file manager to open the same path. When transferring a single large file, you can pause and verify partial data before resuming.
+
+![Terminal and SFTP file manager open in the same remote calculation directory](./images/terminal-files.png)
+
+These screenshots use a simulated cluster and sample calculations. SSH, queue queries and SFTP transfers work independently. Running VASP requires your own authorized access to a VASP installation.
 
 ## Download and support
 
