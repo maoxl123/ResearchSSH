@@ -1,18 +1,53 @@
 # ResearchSSH user guide
 
-[Download and overview](./README.en.md) · [中文指南](./GUIDE.md) · v1.7.12 · Windows 10 and 11, x64
+[Download and overview](./README.en.md) · [中文指南](./GUIDE.md) · v1.7.12 · Windows 10 / 11 x64 · macOS 13 or later
 
-**The Windows application and installer use Simplified Chinese.** This guide pairs English instructions with the Chinese labels you will see on screen.
+**Both apps and the Windows installer use Simplified Chinese.** This guide pairs English instructions with the Chinese labels you will see on screen.
 
-Once connected, select a **server name** to see which queues and resources are available, **任务中心** (Task Center) to view progress plots for individual calculations, or **文件** (Files) to drag files between your computer and the cluster. SSH, file transfers and queue queries work independently. This release parses calculation output for **VASP**.
+Once connected, select a **server name** to see which queues and resources are available, **任务中心** (Task Center) to view progress plots for individual calculations, or **文件** (Files) to upload inputs and download results. SSH, file transfers and queue queries work independently. This release parses calculation output for **VASP**.
 
 ## 1. Install or upgrade
 
-Open the [latest release](https://github.com/maoxl123/ResearchSSH/releases/latest). Under **Assets**, download the installer whose name starts with `ResearchSSH-Setup-` and ends in `-x64.exe`. Run it and choose **浏览** (Browse) to change the location. Check that the final path points to an empty local folder you can write to, then select **立即安装** (Install now).
+Download the package and checksum file for your system. The commands below assume the original filename in your default Downloads folder. Compare all 64 hexadecimal characters in the output with the SHA-256 value in the matching checksum file. Letter case does not matter. **If the values differ, stop and download a fresh copy from the [release page](https://github.com/maoxl123/ResearchSSH/releases/latest).**
 
-Before upgrading, save your edits, wait for transfers to finish and check that no foreground process needs the current SSH session. Right-click the ResearchSSH icon in the Windows system tray and select **退出 ResearchSSH** (Quit ResearchSSH). Run the new installer, verify the existing installation path and version, then select **立即升级** (Upgrade now).
+| System | Package | Checksum |
+| --- | --- | --- |
+| Windows 10 / 11 x64 | [ResearchSSH-Setup-1.7.12-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe.sha256) |
+| macOS 13 or later · Apple silicon | [ResearchSSH-1.7.12-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-arm64.zip.sha256) |
+| macOS 13 or later · Intel | [ResearchSSH-1.7.12-mac-x64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-x64.zip.sha256) |
 
-**Closing the window with × sends ResearchSSH to the system tray.** Connections, transfers and monitoring continue in the background. Quitting disconnects SSH and stops data collection. After restarting, reconnect to the cluster to resume monitoring active calculations.
+### macOS
+
+1. Choose Apple menu → **About This Mac**. If **Chip** shows an Apple M-series chip, choose `arm64`. If **Processor** shows Intel, choose `x64`.
+2. Open Terminal on your Mac and run only the line matching your ZIP file.
+
+   ```sh
+   shasum -a 256 ~/Downloads/ResearchSSH-1.7.12-mac-arm64.zip
+   shasum -a 256 ~/Downloads/ResearchSSH-1.7.12-mac-x64.zip
+   ```
+
+3. Once the checksum matches, double-click the ZIP in Finder. Drag `ResearchSSH.app` into Applications and open it from there.
+
+Both Mac builds use ad hoc signatures only. They lack Developer ID signatures and Apple notarization. A checksum verifies the downloaded contents but cannot establish the developer’s identity. If macOS cannot verify the developer, read [Apple’s guidance on opening apps safely](https://support.apple.com/en-us/102445). Proceed only if you trust the source and keep system protections enabled. Stop if macOS reports that the app is harmful or damaged.
+
+### Windows
+
+Run this command in PowerShell.
+
+```powershell
+(Get-FileHash -Algorithm SHA256 "$HOME\Downloads\ResearchSSH-Setup-1.7.12-x64.exe").Hash
+```
+
+Windows may show an unknown publisher because the installer is unsigned. After verifying the source and checksum, run the installer. For a first installation, select **浏览** (Browse) to change the location. Check that the final path points to an empty local folder you can write to, then select **立即安装** (Install now).
+
+### Closing the window and upgrading
+
+Before upgrading, save your edits, wait for transfers to finish and check that no foreground process needs the current SSH session. Download and verify the new package before quitting.
+
+- On **macOS**, closing the main window or pressing `⌘Q` quits the app. Minimize the window to keep your connections active. To upgrade, quit, unzip the new version and replace `ResearchSSH.app` in Applications.
+- On **Windows**, closing the window with × sends ResearchSSH to the system tray. Connections, transfers and monitoring continue in the background. To upgrade, right-click the tray icon and select **退出 ResearchSSH** (Quit ResearchSSH). Run the new installer, verify the existing installation path and version, then select **立即升级** (Upgrade now).
+
+Quitting disconnects SSH and stops data collection. After restarting, check the version in **设置** (Settings), then reconnect to the cluster to resume monitoring active calculations.
 
 ## 2. Connect to a cluster
 
@@ -43,17 +78,23 @@ Click **文件** (Files) at the top right. Double-click a folder, or enter an ab
 | --- | --- |
 | Match directories | The crosshair at the bottom of the file manager opens the terminal's current directory. The terminal icon inserts the file manager's path into the command line. Review it before pressing Enter. |
 | Upload inputs | Drag local files or folders into the file manager. They go to the remote directory currently on display. |
-| Edit an input file | Double-click a text file and press `Ctrl+S` to save it on the server. Right-click empty space to create a file or folder, or refresh the listing. |
+| Edit an input file | Double-click a text file and press `Ctrl+S` (Windows) or `⌘S` (Mac) to save it on the server. Right-click empty space to create a file or folder, or refresh the listing. |
 | Move remote files | Drag the selection to a highlighted remote folder or **上级目录** (Parent directory). The pointer changes to a move cursor. Press `Esc` to cancel. |
-| Download results | Drag the selection out of the application window. A blue download arrow appears beside the pointer. Drop on empty space in a local folder window to save there, or on a subfolder icon to save inside that subfolder. |
+| Download results | Select files or folders and click **下载** (Download) to choose a local folder. On Mac you can drag items in from Finder to upload. Dragging out to Finder is currently unavailable. |
+| Drag to download on Windows | Drag the selection out of the application window. A blue download arrow appears beside the pointer. Drop on empty space in a local folder window to save there, or on a subfolder icon to save inside that subfolder. |
 
-**Download a set of results.** Click the folder icon on a task row to open the calculation directory. Select files such as `CONTCAR` and `OUTCAR`, then drag them to the local destination folder. Downloads open **传输队列** (Transfer queue) at the bottom. Drag its top edge to resize it.
+**Download a set of results.** Click the folder icon on a task row to open the calculation directory. Hold `Ctrl` (Windows) or `⌘` (Mac) while selecting files such as `CONTCAR` and `OUTCAR`, then click **下载** (Download). Downloads open **传输队列** (Transfer queue) at the bottom. Drag its top edge to resize it.
 
 ![Terminal and remote file manager open in the same simulated calculation directory](./images/terminal-files.png)
 
 When transferring a single regular file of at least 8 MiB, you can select **暂停** (Pause) once the first writes are confirmed. Reconnect and select **校验续传** (Verify and resume) to continue. Completed, failed, cancelled and skipped entries disappear after 60 seconds. Failed transfers with partial data remain accessible under **可续传** (Resumable).
 
-Submit the job in the terminal using your cluster's normal procedure. Keep the job ID returned by the scheduler. Use `Ctrl+Shift+C` and `Ctrl+Shift+V` to copy and paste. `Ctrl+C` sends an interrupt to the remote foreground process.
+Submit the job in the terminal using your cluster's normal procedure. Keep the job ID returned by the scheduler. On both systems, `Ctrl+C` sends an interrupt to the remote foreground process.
+
+| Terminal shortcut | Windows | Mac |
+| --- | --- | --- |
+| Copy / paste | `Ctrl+Shift+C` / `Ctrl+Shift+V` | `⌘C` / `⌘V` |
+| Find | `Ctrl+Shift+F` | `⌘⇧F` |
 
 ## 4. Monitor a VASP calculation
 

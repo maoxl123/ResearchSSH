@@ -1,16 +1,51 @@
 # ResearchSSH 使用指南
 
-[返回下载首页](./README.md) · [English guide](./GUIDE.en.md) · v1.7.12 · Windows 10 / 11 x64
+[返回下载首页](./README.md) · [English guide](./GUIDE.en.md) · v1.7.12 · Windows 10 / 11 x64 · macOS 13 及以上
 
-连接集群后，可以从三个地方开始。点**服务器名称**查看可用队列和资源，点**任务中心**查看每个计算的进度曲线，点右上角**文件**拖放上传或下载。SSH、文件传输和队列查询可独立使用。本版的计算进度解析支持 **VASP**。
+连接集群后，可以从三个地方开始。点**服务器名称**查看可用队列和资源，点**任务中心**查看每个计算的进度曲线，点右上角**文件**上传输入文件或下载结果。SSH、文件传输和队列查询可独立使用。本版的计算进度解析支持 **VASP**。
 
 ## 1. 安装与升级
 
-打开[最新版下载页](https://github.com/maoxl123/ResearchSSH/releases/latest)，在 **Assets** 中下载名称以 `ResearchSSH-Setup-` 开头、以 `-x64.exe` 结尾的安装包。首次安装可点「浏览」选择位置，核对最终路径，选用当前用户可写的本地空目录。
+从下表下载与你的电脑匹配的安装包和校验文件。以下命令假设安装包保存在默认的「下载」文件夹，文件名未改动。将命令输出的 64 位十六进制值与同一行校验文件中的 SHA-256 逐位比对，字母大小写不影响结果。**若不一致，请勿打开，先从[发布页](https://github.com/maoxl123/ResearchSSH/releases/latest)重新下载。**
 
-升级前先保存编辑内容，等传输结束，确认终端没有需要保持连接的前台程序。右键单击系统托盘中的 ResearchSSH 图标，选择「退出 ResearchSSH」，再运行新版安装包，核对原安装目录和版本。
+| 系统 | 安装包 | 校验文件 |
+| --- | --- | --- |
+| Windows 10 / 11 x64 | [ResearchSSH-Setup-1.7.12-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe.sha256) |
+| macOS 13 及以上 · Apple 芯片 | [ResearchSSH-1.7.12-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-arm64.zip.sha256) |
+| macOS 13 及以上 · Intel 处理器 | [ResearchSSH-1.7.12-mac-x64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-x64.zip.sha256) |
 
-**点窗口右上角的 × 会收起到托盘。** 此时连接、传输和监控继续运行。完全退出会断开 SSH 并停止采集。重新启动后，连接相应服务器即可继续监控未结束的计算。
+### macOS
+
+1. 打开苹果菜单 →「关于本机」。若「芯片」显示 Apple M 系列，选 `arm64`。若「处理器」显示 Intel，选 `x64`。
+2. 打开系统自带的「终端」，按机型运行下面对应的一行，校验原始 ZIP 文件。
+
+   ```sh
+   shasum -a 256 ~/Downloads/ResearchSSH-1.7.12-mac-arm64.zip
+   shasum -a 256 ~/Downloads/ResearchSSH-1.7.12-mac-x64.zip
+   ```
+
+3. 核对无误后，在访达中双击 ZIP 解压，将 `ResearchSSH.app` 拖入「应用程序」，再从那里打开。
+
+Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也未经 Apple 公证。校验值可用于核对下载内容，无法验证开发者身份。如果 macOS 提示无法验证开发者，请先阅读 [Apple 的安全打开指南](https://support.apple.com/zh-cn/102445)。仅在确认来源可信时按指引操作，保持系统安全保护开启。若系统提示应用有害或已损坏，请停止打开。
+
+### Windows
+
+在 PowerShell 中运行以下命令。
+
+```powershell
+(Get-FileHash -Algorithm SHA256 "$HOME\Downloads\ResearchSSH-Setup-1.7.12-x64.exe").Hash
+```
+
+安装包未签名，Windows 可能显示「未知发布者」。确认来源并核对校验值后运行安装包。首次安装可点「浏览」选择位置，核对最终路径，选用当前用户可写的本地空目录。
+
+### 关闭窗口与升级
+
+升级前先保存编辑内容，等传输结束，确认终端没有需要保持连接的前台程序。下载并校验新版安装包，再按以下方式退出和升级。
+
+- **macOS** 关闭主窗口或按 `⌘Q` 会退出应用。要保持连接，请最小化窗口。升级时退出旧版，解压新版，将 `ResearchSSH.app` 拖入「应用程序」替换旧版。
+- **Windows** 点窗口右上角的 × 会收起到托盘，连接、传输和监控继续运行。升级时右键单击托盘图标，选择「退出 ResearchSSH」，再运行新版安装包，核对原安装目录和版本，点「立即升级」。
+
+完全退出会断开 SSH 并停止采集。重新启动后，在「设置」中核对版本，连接相应服务器即可继续监控未结束的计算。
 
 ## 2. 连接集群
 
@@ -41,17 +76,23 @@
 | --- | --- |
 | 同步目录 | 底栏定位图标让文件管理器跟随终端目录。终端图标把文件管理器的当前路径填入终端，等你核对后回车。 |
 | 上传输入文件 | 把本地文件或文件夹拖入文件管理器，目标是当前显示的远程目录。 |
-| 修改输入文件 | 双击文本文件，按 `Ctrl+S` 保存到远程。右键空白处可新建文件、文件夹或刷新目录。 |
+| 修改输入文件 | 双击文本文件，按 `Ctrl+S`（Windows）或 `⌘S`（Mac）保存到远程。右键空白处可新建文件、文件夹或刷新目录。 |
 | 移动远程文件 | 拖到高亮的远程文件夹或「上级目录」按钮，光标切换为移动图标。按 `Esc` 取消。 |
-| 下载计算结果 | 拖出窗口时，指针旁显示蓝色下载箭头。拖到本地文件夹空白处会下载到当前目录，拖到子文件夹图标上则下载到该子目录。 |
+| 下载计算结果 | 选中文件或文件夹，点「下载」选择本地目录。Mac 支持从访达拖入上传，暂不支持直接拖出到访达下载。 |
+| Windows 拖出下载 | 拖出窗口时，指针旁显示蓝色下载箭头。拖到本地文件夹空白处会下载到当前目录，拖到子文件夹图标上则下载到该子目录。 |
 
-**快捷传回一组结果。** 在任务行点文件夹图标打开计算目录，选中 `CONTCAR`、`OUTCAR` 等文件，直接拖到本地目标文件夹。下载会展开底部「传输队列」，拖动顶边可调整高度。
+**快捷传回一组结果。** 在任务行点文件夹图标打开计算目录，按住 `Ctrl`（Windows）或 `⌘`（Mac）依次点选 `CONTCAR`、`OUTCAR` 等文件，再点「下载」。下载会展开底部「传输队列」，拖动顶边可调整高度。
 
 ![终端与文件管理器打开同一算例目录，使用模拟数据](./images/terminal-files.png)
 
 单独传输至少 8 MiB 的普通文件时，写入进度得到确认后可以点「暂停」。稍后重新连接，点「校验续传」。完成、失败、取消或跳过的记录会在 60 秒后隐藏。带断点的失败项可在「可续传」中找回。
 
-在终端按集群要求提交作业，记下返回的作业号。用 `Ctrl+Shift+C` 和 `Ctrl+Shift+V` 复制、粘贴，`Ctrl+C` 会向远程前台程序发送中断。
+在终端按集群要求提交作业，记下返回的作业号。两个平台上，`Ctrl+C` 都会向远程前台程序发送中断。
+
+| 终端快捷键 | Windows | Mac |
+| --- | --- | --- |
+| 复制 / 粘贴 | `Ctrl+Shift+C` / `Ctrl+Shift+V` | `⌘C` / `⌘V` |
+| 查找 | `Ctrl+Shift+F` | `⌘⇧F` |
 
 ## 4. 监控 VASP 计算
 

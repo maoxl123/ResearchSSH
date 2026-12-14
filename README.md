@@ -1,11 +1,19 @@
 <p align="center"><img src="./images/researchssh.png" width="48" alt=""></p>
 <h1 align="center">ResearchSSH</h1>
-<p align="center"><strong>为计算化学家设计的SSH软件</strong><br>Software designed for computational chemists.</p>
-<p align="center"><a href="https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe"><b>免费下载 Windows 版</b></a> · <a href="./GUIDE.md">中文使用指南</a> · <a href="./README.en.md">English</a> · <a href="./GUIDE.en.md">User guide</a></p>
+<p align="center"><strong>为计算化学家设计的SSH软件</strong><br>SSH software designed for computational chemists.</p>
+<p align="center"><a href="./GUIDE.md">中文使用指南</a> · <a href="./README.en.md">English</a> · <a href="./GUIDE.en.md">User guide</a></p>
 
-ResearchSSH 是一款面向科研集群的 Windows SSH 客户端。在同一个窗口里，你可以**查看可用队列与计算资源**、**用曲线跟踪每个 VASP 任务的进度**，也可以**拖放文件快速上传和下载**。
+ResearchSSH 是一款面向科研集群的 SSH 客户端。在同一个窗口里，你可以**查看可用队列与计算资源**、**用曲线跟踪每个 VASP 任务的进度**，也可以**快速上传输入文件、下载计算结果**。
 
-**v1.7.12** · Windows 10 / 11 x64 · 简体中文界面 · 免费下载使用
+**v1.7.12** · 简体中文界面 · 免费下载使用
+
+| 系统 | 下载 | 校验 |
+| --- | --- | --- |
+| Windows 10 / 11 x64 | [Windows 安装包](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe.sha256) |
+| macOS 13 及以上 · Apple 芯片 | [Mac 版 arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-arm64.zip.sha256) |
+| macOS 13 及以上 · Intel 处理器 | [Mac 版 x64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-x64.zip.sha256) |
+
+在 Mac 上，打开苹果菜单 →「关于本机」查看芯片或处理器。Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也未经 Apple 公证。首次打开前请阅读[安装与校验说明](./GUIDE.md#1-安装与升级)。
 
 ## 提交前，看看哪个队列有空位
 
@@ -25,10 +33,10 @@ ResearchSSH 是一款面向科研集群的 Windows SSH 客户端。在同一个�
 
 图中的 Pt(111) · CO 已完成 25 个离子步，最大力从 0.864 降到 0.042 eV/Å，仍高于 0.03 eV/Å 的目标。最近一个电子步耗时 3.42 秒。
 
-## 传文件，直接拖到目标文件夹
+## 传文件，从任务直达计算目录
 
 - 把本地的 `INCAR`、`POSCAR` 或整个算例文件夹拖进右侧文件管理器，即可**上传到当前远程目录**。
-- 点任务行的文件夹图标，选中 `CONTCAR` 和 `OUTCAR`，**拖到本地目标文件夹**即可下载，也可以一次拖回整个目录。
+- 点任务行的文件夹图标，选中 `CONTCAR` 和 `OUTCAR` 或整个目录，点**下载**选择保存位置。Windows 还可以直接拖到资源管理器的目标文件夹。
 - 在终端切换目录后，点定位图标即可**同步文件管理器路径**。单个大文件支持暂停和校验续传。
 
 ![终端和远程文件管理器并排打开同一计算目录](./images/terminal-files.png)
@@ -37,7 +45,7 @@ ResearchSSH 是一款面向科研集群的 Windows SSH 客户端。在同一个�
 
 ## 下载与反馈
 
-在[发布页](https://github.com/maoxl123/ResearchSSH/releases/latest)选择 `.exe` 安装包。安装包未做代码签名，Windows 可能显示「未知发布者」。可将安装包的 SHA-256 与[校验文件](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe.sha256)比对。GitHub 自动生成的两个 Source code 压缩包只包含本页文档、图片和第三方声明。
+在[发布页](https://github.com/maoxl123/ResearchSSH/releases/latest)下载对应平台的安装包和同名 `.sha256` 文件。Windows 安装包未签名，可能显示「未知发布者」。Mac 版解压后将 `ResearchSSH.app` 拖入「应用程序」。如果 macOS 拦截，请参考 [Apple 的安全打开指南](https://support.apple.com/zh-cn/102445)，保留系统安全设置。GitHub 自动生成的两个 Source code 压缩包只包含本页文档、图片和第三方声明。
 
 ResearchSSH 可免费下载和使用，项目源码未公开。第三方组件的许可见[第三方声明](./THIRD-PARTY-NOTICES.txt)。
 

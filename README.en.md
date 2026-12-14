@@ -1,11 +1,19 @@
 <p align="center"><img src="./images/researchssh.png" width="48" alt=""></p>
 <h1 align="center">ResearchSSH</h1>
-<p align="center"><strong>Software designed for computational chemists.</strong></p>
-<p align="center"><a href="https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe"><b>Free download for Windows</b></a> · <a href="./GUIDE.en.md">User guide</a> · <a href="./README.md">中文</a> · <a href="./GUIDE.md">中文指南</a></p>
+<p align="center"><strong>SSH software designed for computational chemists.</strong></p>
+<p align="center"><a href="./GUIDE.en.md">User guide</a> · <a href="./README.md">中文</a> · <a href="./GUIDE.md">中文指南</a></p>
 
-ResearchSSH is a Windows SSH client for research clusters. In one window, you can **find queues with available resources**, **see progress plots for individual jobs** and **drag files between your computer and the cluster**.
+ResearchSSH is an SSH client for research clusters. In one window, you can **find queues with available resources**, **see progress plots for individual VASP jobs** and **quickly upload inputs and download results**.
 
-**v1.7.12** · Windows 10 / 11 x64 · Simplified Chinese interface and installer · Free to download and use
+**v1.7.12** · Simplified Chinese interface · Free to download and use
+
+| System | Download | Checksum |
+| --- | --- | --- |
+| Windows 10 / 11 x64 | [Windows installer](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe.sha256) |
+| macOS 13 or later · Apple silicon | [Mac arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-arm64.zip.sha256) |
+| macOS 13 or later · Intel | [Mac x64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-x64.zip.sha256) |
+
+On your Mac, choose Apple menu → **About This Mac** to check the chip or processor. Both Mac builds use ad hoc signatures only. They lack Developer ID signatures and Apple notarization. See the [installation and verification instructions](./GUIDE.en.md#1-install-or-upgrade) before opening the app.
 
 ## Find a queue with room for your job
 
@@ -25,10 +33,10 @@ This release visualizes **VASP** calculations. Compare maximum force with the co
 
 In this example, the maximum force for Pt(111) · CO has fallen from 0.864 to 0.042 eV/Å over 25 ionic steps. It remains above the 0.03 eV/Å target. The latest electronic step took 3.42 seconds.
 
-## Drag files straight to their destination
+## Transfer files directly from a job folder
 
 - **Upload inputs.** Drag `INCAR`, `POSCAR` or an entire calculation folder from your computer into the remote file manager.
-- **Download results.** Click the folder icon on a task row, select `CONTCAR` and `OUTCAR`, then drop them into the local folder of your choice. You can also download whole directories.
+- **Download results.** Click the folder icon on a task row, select `CONTCAR` and `OUTCAR` or an entire directory, then click **下载** (Download) to choose where to save them. On Windows you can also drag the selection into a folder in File Explorer.
 - **Follow the terminal.** After changing directories in the terminal, click the crosshair in the file manager to open the same path. When transferring a single large file, you can pause and verify partial data before resuming.
 
 ![Terminal and SFTP file manager open in the same remote calculation directory](./images/terminal-files.png)
@@ -37,7 +45,7 @@ These screenshots use a simulated cluster and sample calculations. SSH, queue qu
 
 ## Download and support
 
-Choose the `.exe` installer on the [release page](https://github.com/maoxl123/ResearchSSH/releases/latest). Windows may show an unknown publisher because the installer is unsigned. Compare its SHA-256 hash with the [checksum file](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe.sha256). The Source code archives that GitHub generates contain only the public documentation, images and third-party notices.
+Choose the package for your system and its matching `.sha256` file on the [release page](https://github.com/maoxl123/ResearchSSH/releases/latest). Windows may show an unknown publisher because the installer is unsigned. On macOS, unzip the archive and drag `ResearchSSH.app` into Applications. If macOS blocks the app, follow [Apple’s guidance on opening apps safely](https://support.apple.com/en-us/102445) and keep system protections enabled. The Source code archives that GitHub generates contain only the public documentation, images and third-party notices.
 
 ResearchSSH is free to download and use. Its source code is private. See the [third-party notices](./THIRD-PARTY-NOTICES.txt) for component licenses.
 
