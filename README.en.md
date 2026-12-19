@@ -3,15 +3,17 @@
 <p align="center"><strong>SSH software designed for computational chemists.</strong></p>
 <p align="center"><a href="./GUIDE.en.md">User guide</a> · <a href="./README.md">中文</a> · <a href="./GUIDE.md">中文指南</a></p>
 
-ResearchSSH is an SSH client for research clusters. In one window, you can **find queues with available resources**, **see progress plots for individual VASP jobs** and **quickly upload inputs and download results**.
+ResearchSSH is an SSH client for research clusters. In one window, you can **find queues with available resources**, **see progress plots for individual calculations** and **quickly upload inputs and download results**.
 
-**v1.7.12** · Simplified Chinese interface · Free to download and use
+**v1.7.18** · Simplified Chinese interface · Free to download and use
 
 | System | Download | Checksum |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [Windows installer](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe.sha256) |
-| macOS 13 or later · Apple silicon | [Mac arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-arm64.zip.sha256) |
-| macOS 13 or later · Intel | [Mac x64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-x64.zip.sha256) |
+| Windows 10 / 11 x64 | [Windows installer](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-Setup-1.7.18-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-Setup-1.7.18-x64.exe.sha256) |
+| macOS 13 or later · Apple silicon | [Mac arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-arm64.zip.sha256) |
+| macOS 13 or later · Intel | [Mac x64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-x64.zip.sha256) |
+
+**Upgrading from v1.7.12?** Download the package manually, save your work and quit the old version. On Windows, quit from the system tray. Starting with v1.7.18, open **设置 → 检查更新** (Settings → Check for updates) to find new releases. You can turn off the daily check.
 
 On your Mac, choose Apple menu → **About This Mac** to check the chip or processor. Both Mac builds use ad hoc signatures only. They lack Developer ID signatures and Apple notarization. See the [installation and verification instructions](./GUIDE.en.md#1-install-or-upgrade) before opening the app.
 
@@ -27,21 +29,31 @@ In the example below, `short` and `debug` each have 64 CPUs available. On `short
 
 The running and queued counts cover jobs visible to your account. The monitoring list shows only the calculations you add. Click a task to open its plots while keeping the other jobs in view.
 
-This release visualizes **VASP** calculations. Compare maximum force with the convergence threshold during a relaxation, check electronic convergence and step times for a single-point calculation, or track temperature and simulated time during molecular dynamics. Once runs finish, compare their settings, curves and results and export a CSV.
+| Calculation | What to watch |
+| --- | --- |
+| VASP | Compare maximum force with the convergence threshold during relaxation. Check electronic convergence and time per electronic step for single points. Follow temperature and simulated time during molecular dynamics. |
+| KMC, eKMC and rKMC | Track steps, simulated time and step rate. Depending on the log fields, follow surface changes, Pt jumps or CO₂ reaction events. |
+| GPUMD and NEP | Check temperature, energy and pressure during dynamics, or compare training and test errors when fitting a potential. |
+| MC / Basin Hopping and batch optimization | Inspect search steps, energies and acceptance rates, or count converged, unconverged and failed structures across a batch. |
+
+Expand a job to see its directories or array elements. Compare settings, curves and results across runs and export a CSV. Groups that track submissions in Notion can also [sync running jobs in read-only mode](./GUIDE.en.md#optional-read-only-notion-sync).
 
 ![Four VASP jobs with the maximum force curve for the selected calculation](./images/vasp-monitor.png)
 
 In this example, the maximum force for Pt(111) · CO has fallen from 0.864 to 0.042 eV/Å over 25 ionic steps. It remains above the 0.03 eV/Å target. The latest electronic step took 3.42 seconds.
 
-## Transfer files directly from a job folder
+## Work in the terminal and transfer files
+
+Double-click a server name to open a terminal. Right-click a tab to split the view horizontally or vertically. Review and edit multiple lines before pasting them together or sending them one by one. The bottom bar shows average latency for the active SSH connection.
 
 - **Upload inputs.** Drag `INCAR`, `POSCAR` or an entire calculation folder from your computer into the remote file manager.
 - **Download results.** Click the folder icon on a task row, select `CONTCAR` and `OUTCAR` or an entire directory, then click **下载** (Download) to choose where to save them. On Windows you can also drag the selection into a folder in File Explorer.
 - **Follow the terminal.** After changing directories in the terminal, click the crosshair in the file manager to open the same path. When transferring a single large file, you can pause and verify partial data before resuming.
+- **Inspect results.** File modification times include seconds. Double-click a supported image, PDF or Office document to open a temporary copy in your default app. Edits stay local.
 
 ![Terminal and SFTP file manager open in the same remote calculation directory](./images/terminal-files.png)
 
-These screenshots use a simulated cluster and sample calculations. SSH, queue queries and SFTP transfers work independently. Running VASP requires your own authorized access to a VASP installation.
+These screenshots use a simulated cluster and sample calculations. SSH, queue queries and SFTP transfers work independently. You or your institution must provide the calculation software and any required licenses.
 
 ## Download and support
 

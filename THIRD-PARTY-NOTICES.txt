@@ -1,4 +1,4 @@
-ResearchSSH 1.7.12 · 第三方组件声明
+ResearchSSH 1.7.18 · 第三方组件声明
 
 以下许可仅适用于各自的第三方组件。Electron 和 Chromium 的随附声明另见安装目录中的 LICENSE.electron.txt 和 LICENSES.chromium.html。
 

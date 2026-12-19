@@ -1,20 +1,22 @@
 # ResearchSSH user guide
 
-[Download and overview](./README.en.md) · [中文指南](./GUIDE.md) · v1.7.12 · Windows 10 / 11 x64 · macOS 13 or later
+[Download and overview](./README.en.md) · [中文指南](./GUIDE.md) · v1.7.18 · Windows 10 / 11 x64 · macOS 13 or later
 
-**Both apps and the Windows installer use Simplified Chinese.** This guide pairs English instructions with the Chinese labels you will see on screen.
+**The app and the Windows installer use Simplified Chinese.** This guide pairs English instructions with the Chinese labels you will see on screen.
 
-Once connected, select a **server name** to see which queues and resources are available, **任务中心** (Task Center) to view progress plots for individual calculations, or **文件** (Files) to upload inputs and download results. SSH, file transfers and queue queries work independently. This release parses calculation output for **VASP**.
+Click a **server name** to check queue availability and resources, open **文件** (Files) to transfer inputs and results, or use **任务中心** (Task Center) to plot calculation progress. You can monitor VASP, KMC (including eKMC and rKMC), GPUMD, NEP, MC / Basin Hopping and batch optimization runs.
 
 ## 1. Install or upgrade
+
+**Upgrading from v1.7.12?** Download v1.7.18 manually using the links below. Verify the package, then follow [Closing the window and upgrading](#closing-the-window-and-upgrading). The new version can check for future updates.
 
 Download the package and checksum file for your system. The commands below assume the original filename in your default Downloads folder. Compare all 64 hexadecimal characters in the output with the SHA-256 value in the matching checksum file. Letter case does not matter. **If the values differ, stop and download a fresh copy from the [release page](https://github.com/maoxl123/ResearchSSH/releases/latest).**
 
 | System | Package | Checksum |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [ResearchSSH-Setup-1.7.12-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-Setup-1.7.12-x64.exe.sha256) |
-| macOS 13 or later · Apple silicon | [ResearchSSH-1.7.12-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-arm64.zip.sha256) |
-| macOS 13 or later · Intel | [ResearchSSH-1.7.12-mac-x64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.12/ResearchSSH-1.7.12-mac-x64.zip.sha256) |
+| Windows 10 / 11 x64 | [ResearchSSH-Setup-1.7.18-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-Setup-1.7.18-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-Setup-1.7.18-x64.exe.sha256) |
+| macOS 13 or later · Apple silicon | [ResearchSSH-1.7.18-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-arm64.zip.sha256) |
+| macOS 13 or later · Intel | [ResearchSSH-1.7.18-mac-x64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-x64.zip.sha256) |
 
 ### macOS
 
@@ -22,8 +24,8 @@ Download the package and checksum file for your system. The commands below assum
 2. Open Terminal on your Mac and run only the line matching your ZIP file.
 
    ```sh
-   shasum -a 256 ~/Downloads/ResearchSSH-1.7.12-mac-arm64.zip
-   shasum -a 256 ~/Downloads/ResearchSSH-1.7.12-mac-x64.zip
+   shasum -a 256 ~/Downloads/ResearchSSH-1.7.18-mac-arm64.zip
+   shasum -a 256 ~/Downloads/ResearchSSH-1.7.18-mac-x64.zip
    ```
 
 3. Once the checksum matches, double-click the ZIP in Finder. Drag `ResearchSSH.app` into Applications and open it from there.
@@ -35,7 +37,7 @@ Both Mac builds use ad hoc signatures only. They lack Developer ID signatures an
 Run this command in PowerShell.
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 "$HOME\Downloads\ResearchSSH-Setup-1.7.12-x64.exe").Hash
+(Get-FileHash -Algorithm SHA256 "$HOME\Downloads\ResearchSSH-Setup-1.7.18-x64.exe").Hash
 ```
 
 Windows may show an unknown publisher because the installer is unsigned. After verifying the source and checksum, run the installer. For a first installation, select **浏览** (Browse) to change the location. Check that the final path points to an empty local folder you can write to, then select **立即安装** (Install now).
@@ -49,6 +51,12 @@ Before upgrading, save your edits, wait for transfers to finish and check that n
 
 Quitting disconnects SSH and stops data collection. After restarting, check the version in **设置** (Settings), then reconnect to the cluster to resume monitoring active calculations.
 
+### Check for updates
+
+Open **设置 → 检查更新** (Settings → Check for updates). By default, ResearchSSH checks GitHub for new releases daily. You can turn off **自动检查更新** (Automatic update checks) and still check manually. No GitHub sign-in is required. Update checks do not send SSH settings, credentials, terminal contents or calculation data.
+
+When a notification appears, choose **查看更新** (View update) or **稍后提醒** (Remind me later). In Settings, **更新说明** (Release notes) opens the release page and **下载更新** (Download update) opens the download for your platform in your browser. Checking and downloading keep your sessions open. Verify the new package and quit the app before installing it.
+
 ## 2. Connect to a cluster
 
 1. Select **新建连接** (New connection) in the sidebar. Enter a connection name, host, port and username. The default SSH port is 22. Choose a password or private key. For rotating passwords, select **动态密码（每次输入）** (Prompt each time). For multi-step login prompts, choose **交互式认证** (Keyboard-interactive authentication).
@@ -56,7 +64,7 @@ Quitting disconnects SSH and stops data collection. After restarting, check the 
 3. Under **作业调度系统** (Job scheduler), select Slurm or LSF. For log monitoring alone, choose **关闭队列查询，仅监控目录日志** (Disable queue queries and monitor log files only).
 4. Click **保存并连接** (Save and connect). Verify the SHA-256 host key fingerprint against a trusted reference from your cluster administrator before accepting it. Verify the jump host and destination separately. If a saved fingerprint changes, stop and check with the administrator.
 
-A terminal opens when you connect. Use the plug icon to connect or disconnect.
+**连接** (Connect) and **保存并连接** (Save and connect) leave you on the current page. Click a server name once to see its resources. **Double-click the name to open a terminal.** If the server is offline, ResearchSSH connects first. Use **新建终端** (New terminal) for another tab. The plug icon connects or disconnects the server.
 
 ### Choose a queue for your job
 
@@ -72,16 +80,18 @@ If your site permits it, enable GPU or DCU queries under **服务器设置 → �
 
 ## 3. Prepare files and submit a calculation
 
-Click **文件** (Files) at the top right. Double-click a folder, or enter an absolute remote path and press Enter. In split view, select the terminal you want to use first.
+Click **文件** (Files) at the top right to open **文件管理器** (File manager). Double-click a folder, or enter an absolute remote path and press Enter. Click **修改时间** (Modified) to sort by the date and time of the last change, shown to the second in your local time zone.
 
 | Task | How to do it |
 | --- | --- |
-| Match directories | The crosshair at the bottom of the file manager opens the terminal's current directory. The terminal icon inserts the file manager's path into the command line. Review it before pressing Enter. |
+| Match directories | Select a terminal on the same server. Click the crosshair at the bottom of the file manager to open that terminal’s working directory. Click the terminal icon to insert the displayed path at the prompt. Review it before pressing Enter. |
 | Upload inputs | Drag local files or folders into the file manager. They go to the remote directory currently on display. |
-| Edit an input file | Double-click a text file and press `Ctrl+S` (Windows) or `⌘S` (Mac) to save it on the server. Right-click empty space to create a file or folder, or refresh the listing. |
-| Move remote files | Drag the selection to a highlighted remote folder or **上级目录** (Parent directory). The pointer changes to a move cursor. Press `Esc` to cancel. |
+| Edit an input file | Double-click a UTF-8 text file up to 32 MiB. Press `Ctrl+S` (Windows) or `⌘S` (Mac) to save to the server. Right-click empty space to create a file or folder, or refresh the listing. |
+| Open an image or document | Double-click a supported image, PDF or Office file to open a temporary copy in your computer’s default app. Edits stay local. Save a copy and upload it to update the server. If there is no viewer, use **下载文件** (Download file). |
+| Copy a name or path | Right-click the item and choose **复制名称** (Copy name) or **复制路径** (Copy path). |
+| Move remote files | Drag the selection to a highlighted remote folder or **上级目录** (Parent directory). Press `Esc` to cancel. For a different destination on the same server, right-click the selection and choose **移动到…** (Move to). |
 | Download results | Select files or folders and click **下载** (Download) to choose a local folder. On Mac you can drag items in from Finder to upload. Dragging out to Finder is currently unavailable. |
-| Drag to download on Windows | Drag the selection out of the application window. A blue download arrow appears beside the pointer. Drop on empty space in a local folder window to save there, or on a subfolder icon to save inside that subfolder. |
+| Drag to download on Windows | Drag files out of the app. Drop them on the desktop, on empty space in a File Explorer window or on a folder icon to download there. If ResearchSSH cannot identify the destination, it asks you to choose a folder. |
 
 **Download a set of results.** Click the folder icon on a task row to open the calculation directory. Hold `Ctrl` (Windows) or `⌘` (Mac) while selecting files such as `CONTCAR` and `OUTCAR`, then click **下载** (Download). Downloads open **传输队列** (Transfer queue) at the bottom. Drag its top edge to resize it.
 
@@ -89,20 +99,51 @@ Click **文件** (Files) at the top right. Double-click a folder, or enter an ab
 
 When transferring a single regular file of at least 8 MiB, you can select **暂停** (Pause) once the first writes are confirmed. Reconnect and select **校验续传** (Verify and resume) to continue. Completed, failed, cancelled and skipped entries disappear after 60 seconds. Failed transfers with partial data remain accessible under **可续传** (Resumable).
 
-Submit the job in the terminal using your cluster's normal procedure. Keep the job ID returned by the scheduler. On both systems, `Ctrl+C` sends an interrupt to the remote foreground process.
+### Work with terminals
+
+Right-click inside the terminal to copy, paste, find text or jump between commands. Jumping selects a command line in the terminal buffer without running it again. **`Ctrl+C` sends an interrupt** to the foreground process on both systems.
 
 | Terminal shortcut | Windows | Mac |
 | --- | --- | --- |
 | Copy / paste | `Ctrl+Shift+C` / `Ctrl+Shift+V` | `⌘C` / `⌘V` |
 | Find | `Ctrl+Shift+F` | `⌘⇧F` |
+| Previous / next command | `Ctrl+Shift+←` / `Ctrl+Shift+→` | `⌘⇧←` / `⌘⇧→` |
+| Duplicate session | `Ctrl+Shift+D` | `⌘⇧D` |
+| Close view | `Ctrl+Shift+W` | `⌘⇧W` |
+| Reopen last closed view | `Ctrl+Shift+T` | `⌘⇧T` |
 
-## 4. Monitor a VASP calculation
+**Review a paste.** A single line goes straight to the prompt. Multiple lines or a trailing newline open an editable dialog. Check the text, adjust line endings or convert tabs to spaces. Choose **粘贴** (Paste) to send the whole block, or `Esc` to cancel. The shell may run commands immediately. **逐行发送** (Send line by line) presses Enter after every line, including the last, at 150 ms intervals. It does not wait for commands to finish. **停止发送** (Stop sending) cancels only the remaining lines.
 
-1. Open **任务中心 → 添加任务** (Task center → Add task). Choose the server to monitor a VASP directory directly. To link a Slurm or LSF job, select it from the queue or enter its ID and click **查询作业** (Look up job).
-2. Verify **远程计算目录** (Remote calculation directory). If a script submitted from a parent directory changes into `run01` to write `OUTCAR`, select `run01`. For multiple runs, enter their parent directory, use the scan button to find VASP directories, then select the runs of interest.
+**Split the view.** Right-click a second tab to pair it with the active one. Choose **水平拆分视图** for side-by-side terminals or **垂直拆分视图** to stack them. The shortcuts are `Alt+W` followed by `Alt+H` or `Alt+V`, respectively. With one tab, splitting opens a second terminal on the same server. **退出分屏** (Exit split view) keeps both tabs open.
+
+**Close a view.** Right-click a tab to close it, the other tabs, all tabs to its right or all tabs. Closing a view can interrupt foreground work in that terminal. Reopening starts a fresh shell without restoring processes or replaying commands.
+
+**平均延迟** (Average latency) in the bottom bar shows the active SSH connection’s average round-trip time. It uses up to five recent valid samples, taken roughly every five seconds. A dash means no reading is available.
+
+Submit the job using your cluster’s usual procedure and keep the job ID returned by the scheduler.
+
+## 4. Monitor calculations
+
+1. Open **任务中心 → 添加任务** (Task Center → Add task) and choose a server. To link a Slurm or LSF job, select it from the queue or enter its ID and click **查询作业** (Look up job). You can also monitor a directory without a scheduler.
+2. Set **远程计算目录** (Remote calculation directory) to the folder where the program writes its output. For example, if a script changes into `run01` before writing `OUTCAR`, select `run01`. Choose **计算类型** (Calculation type). For several runs, select their parent folder and click **扫描计算目录** (Scan calculation directories). Check each suggested folder and choose a type if several match.
 3. Click **加入监控** (Start monitoring). This tracks an existing calculation without submitting another job. Click the task name for progress and plots, or the job ID for nodes, elapsed time and submission directory. Drag the divider to resize the details pane.
 
 **监控** (Monitored) lists the directories you added, sorted by descending job ID by default. Click a parent job to expand its directories or array elements. **在算** (Running) and **排队** (Queued) include jobs from all accounts visible to you. Each list counts a parent job once. An array with both running and waiting elements can appear in both lists.
+
+### Choose what to monitor
+
+| Calculation type | Where to look and what to check |
+| --- | --- |
+| VASP | Select the directory with `OUTCAR` or `OSZICAR`. Check force, electronic convergence and time per electronic step as described below. |
+| KMC · 通用动力学 | Select the folder with `step_rec_*.dat` containing `time_s` and `n_step_tot`. Compare steps completed in this run with simulated time. A remaining-time estimate needs a known target and a sufficiently stable step rate. |
+| eKMC · 结构演化 | Use the same KMC files to track changes in low-coordination and surface atom counts, along with Pt jumps. |
+| rKMC · 反应动力学 | Follow CO₂ event counts and events per simulated second. This rate has no active-site normalization. Zero events alone cannot establish that a run has stalled. |
+| GPUMD | Check `thermo.out` for temperature, kinetic and potential energy, pressure and cell volume. Use the output interval in `run.in` when checking estimated steps. |
+| NEP | In the training directory containing `loss.out`, compare training and test errors as well as generation and total loss. |
+| MC / Basin Hopping | Use the job log for search steps and acceptance rates by worker. Check `mc_traj_worker_*.xyz` for accepted structures and `global_best.xyz` for the reported best structure. |
+| 批量优化 (Batch optimization) | Select the job log directory to see processed, converged, unconverged and failed counts. `energy_ranking.csv` covers converged structures only. |
+
+If logs and results are in separate folders, you can add both directories to the same job. For a KMC run, **编辑任务 → 计算类型** (Edit task → Calculation type) lets you switch between KMC, eKMC and rKMC while keeping the job link and history.
 
 ### Assess VASP progress
 
@@ -120,11 +161,19 @@ To verify forces, look for `FORCES: max atom, RMS` in `OUTCAR`. The first value 
 
 **最近电子步用时** (Latest electronic step time) reports the wall time from the latest completed `LOOP:` entry in `OUTCAR`. The adjacent average covers up to five recent electronic steps. If a step takes unusually long, hover over the reading to identify the step and inspect the corresponding output.
 
+### Optional read-only Notion sync
+
+If your group tracks submissions in Notion, prepare a data source with these exact property names and types. Use `任务名称` (Title), `提交服务器`, `作业号` and `运行目录` (Text), and `最近状态` (Select). ResearchSSH reads rows where `最近状态` is `运行中` (Running).
+
+1. Give a Notion internal integration read access to the database. In Notion, open **Manage data sources** and copy the data source ID (UUID). The database page and view have different IDs.
+2. In **任务中心 → Notion**, enter **数据源 ID** (Data source ID) and paste the integration token into **访问令牌** (Access token). The token stays in the current session by default. Choose a sync interval or manual sync, then click **验证并同步** (Verify and sync).
+3. Open **在算** (Running). For a row marked **Notion · 未监控**, choose **预填监控任务** (Prefill monitoring task). Verify the server, submission time, calculation type and actual log directory before saving. Sync alone leaves the Notion table unchanged and opens no SSH sessions.
+
 ## 5. Review results and remove records
 
-Finished runs stay in **监控** (Monitored). Filter by **完成** (Completed) to find successful runs. Check convergence separately, even when the scheduler reports a normal exit. In **结果对比** (Compare results), select comparable VASP runs to compare parameters, results and curves or export a CSV.
+Finished runs stay in **监控** (Monitored). Filter by **完成** (Completed) to find completed runs. Check convergence separately, even when the scheduler reports a normal exit. To check the final output after reconnecting, open the task and click **立即采集** (Collect now). In **结果对比** (Compare results), select up to 12 runs of the same calculation type to compare parameters, results and curves or export a CSV.
 
-If you resubmit in the same directory, open **更多任务操作 → 编辑任务** (More task actions → Edit task) to link the new job. **Opening a terminal, browsing files or downloading from a historical run accesses the current remote directory.** Verify which run produced the files before using them.
+If you resubmit in the same directory, choose **编辑任务** (Edit task) to link the new job. For VASP, find it under **更多任务操作** (More task actions). **Opening a terminal, browsing files or downloading from a historical run accesses the current remote directory.** Verify which run produced the files before using them.
 
 | Action | What it removes |
 | --- | --- |
@@ -141,4 +190,4 @@ Open **设置** (Settings) at the bottom right to check the version, adjust the 
 | The crosshair cannot locate the current directory | Check that the terminal and file manager use the same server. Run `pwd` in the terminal, wait for the full path, then click the crosshair again. |
 | A job is missing | Clear the search and job name prefix. Check the server and status filters. For query errors, open **全部作业 → 诊断** (All jobs → Diagnostics) and verify the scheduler and command directory. |
 | **等待日志** (Waiting for logs) or unchanged readings | Check the actual output path, read permissions and last write time. After reconnecting, select **立即采集** (Collect now) to read the latest output. |
-| Keystrokes echo slowly | If a large transfer on the same connection has a pause button, pause it and check whether responsiveness improves. Then check the network and remote host load. |
+| Keystrokes echo slowly | Check **平均延迟** (Average latency) for the active server. If a large transfer on the same connection has a pause button, pause it and check whether responsiveness improves. Then check the network and remote host load. |
