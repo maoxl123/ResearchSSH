@@ -5,17 +5,26 @@
 
 ResearchSSH 是一款面向科研集群的 SSH 客户端。在同一个窗口里，你可以**查看可用队列与计算资源**、**用曲线跟踪单个任务的计算进度**，也可以**快速上传输入文件、下载计算结果**。
 
-**v1.7.18** · 简体中文界面 · 免费下载使用
+**v1.9.0** · 简体中文界面 · 免费下载使用
 
 | 系统 | 下载 | 校验 |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [Windows 安装包](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-Setup-1.7.18-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-Setup-1.7.18-x64.exe.sha256) |
-| macOS 13 及以上 · Apple 芯片 | [Mac 版 arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-arm64.zip.sha256) |
-| macOS 13 及以上 · Intel 处理器 | [Mac 版 x64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-x64.zip.sha256) |
+| Windows 10 / 11 x64 | [Windows 安装包](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe.sha256) |
+| macOS 13 及以上 · Apple 芯片 | [Mac 版 arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip.sha256) |
+| macOS 13 及以上 · Intel 处理器 | [Mac 版 x64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip.sha256) |
 
-**从 v1.7.12 升级**请先手动下载安装包，保存工作并完全退出旧版。Windows 用户需从系统托盘退出。升级后，可在「设置 → 检查更新」获取后续版本。默认每天检查一次，可随时关闭。
+**已有用户**可在「设置 → 检查更新」获取安装包。v1.7.12 请从上表手动下载。安装前保存工作、等待传输结束并完全退出旧版。Windows 用户需从系统托盘退出。
 
 在 Mac 上，打开苹果菜单 →「关于本机」查看芯片或处理器。Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也未经 Apple 公证。首次打开前请阅读[安装与校验说明](./GUIDE.md#1-安装与升级)。
+
+## v1.9.0 · 同时使用多个集群
+
+- **导入和连接**　从 `.ssh/config` 批量导入服务器，设置共享私钥。点击「连接组」依次打开终端，每台服务器分别保留浏览目录。
+- **切换终端**　`Ctrl+Tab` 前进，`Ctrl+Shift+Tab` 后退，按标签排列顺序循环切换。
+- **设置网络**　右键组名可指定本地网卡或已登录的 VPN 网卡。单台服务器可另设出口、代理或 SSH 跳板。
+- **迁移配置**　在设置中导出 `Research.json`。Windows 用户还可以在文件管理器中用 WinSCP 打开当前目录。
+
+详见[连接与网络设置](./GUIDE.md#2-连接集群)和[终端快捷键](./GUIDE.md#终端与分屏)。
 
 ## 提交前，看看哪个队列有空位
 

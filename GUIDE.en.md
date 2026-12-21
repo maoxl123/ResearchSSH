@@ -1,6 +1,6 @@
 # ResearchSSH user guide
 
-[Download and overview](./README.en.md) · [中文指南](./GUIDE.md) · v1.7.18 · Windows 10 / 11 x64 · macOS 13 or later
+[Download and overview](./README.en.md) · [中文指南](./GUIDE.md) · v1.9.0 · Windows 10 / 11 x64 · macOS 13 or later
 
 **The app and the Windows installer use Simplified Chinese.** This guide pairs English instructions with the Chinese labels you will see on screen.
 
@@ -8,15 +8,15 @@ Click a **server name** to check queue availability and resources, open **文件
 
 ## 1. Install or upgrade
 
-**Upgrading from v1.7.12?** Download v1.7.18 manually using the links below. Verify the package, then follow [Closing the window and upgrading](#closing-the-window-and-upgrading). The new version can check for future updates.
+**Upgrading from v1.7.12?** Download v1.9.0 manually using the links below. Verify the package, then follow [Closing the window and upgrading](#closing-the-window-and-upgrading). The new version can check for future updates.
 
 Download the package and checksum file for your system. The commands below assume the original filename in your default Downloads folder. Compare all 64 hexadecimal characters in the output with the SHA-256 value in the matching checksum file. Letter case does not matter. **If the values differ, stop and download a fresh copy from the [release page](https://github.com/maoxl123/ResearchSSH/releases/latest).**
 
 | System | Package | Checksum |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [ResearchSSH-Setup-1.7.18-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-Setup-1.7.18-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-Setup-1.7.18-x64.exe.sha256) |
-| macOS 13 or later · Apple silicon | [ResearchSSH-1.7.18-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-arm64.zip.sha256) |
-| macOS 13 or later · Intel | [ResearchSSH-1.7.18-mac-x64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-x64.zip.sha256) |
+| Windows 10 / 11 x64 | [ResearchSSH-Setup-1.9.0-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe.sha256) |
+| macOS 13 or later · Apple silicon | [ResearchSSH-1.9.0-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip.sha256) |
+| macOS 13 or later · Intel | [ResearchSSH-1.9.0-mac-x64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip.sha256) |
 
 ### macOS
 
@@ -24,8 +24,8 @@ Download the package and checksum file for your system. The commands below assum
 2. Open Terminal on your Mac and run only the line matching your ZIP file.
 
    ```sh
-   shasum -a 256 ~/Downloads/ResearchSSH-1.7.18-mac-arm64.zip
-   shasum -a 256 ~/Downloads/ResearchSSH-1.7.18-mac-x64.zip
+   shasum -a 256 ~/Downloads/ResearchSSH-1.9.0-mac-arm64.zip
+   shasum -a 256 ~/Downloads/ResearchSSH-1.9.0-mac-x64.zip
    ```
 
 3. Once the checksum matches, double-click the ZIP in Finder. Drag `ResearchSSH.app` into Applications and open it from there.
@@ -37,7 +37,7 @@ Both Mac builds use ad hoc signatures only. They lack Developer ID signatures an
 Run this command in PowerShell.
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 "$HOME\Downloads\ResearchSSH-Setup-1.7.18-x64.exe").Hash
+(Get-FileHash -Algorithm SHA256 "$HOME\Downloads\ResearchSSH-Setup-1.9.0-x64.exe").Hash
 ```
 
 Windows may show an unknown publisher because the installer is unsigned. After verifying the source and checksum, run the installer. For a first installation, select **浏览** (Browse) to change the location. Check that the final path points to an empty local folder you can write to, then select **立即安装** (Install now).
@@ -57,14 +57,37 @@ Open **设置 → 检查更新** (Settings → Check for updates). By default, R
 
 When a notification appears, choose **查看更新** (View update) or **稍后提醒** (Remind me later). In Settings, **更新说明** (Release notes) opens the release page and **下载更新** (Download update) opens the download for your platform in your browser. Checking and downloading keep your sessions open. Verify the new package and quit the app before installing it.
 
+The first time you open the home screen after upgrading, **本次更新** (What's new) shows the changes for this version. Click the version number in Settings to read them again, even offline.
+
 ## 2. Connect to a cluster
 
-1. Select **新建连接** (New connection) in the sidebar. Enter a connection name, host, port and username. The default SSH port is 22. Choose a password or private key. For rotating passwords, select **动态密码（每次输入）** (Prompt each time). For multi-step login prompts, choose **交互式认证** (Keyboard-interactive authentication).
+1. Select **新建连接** (New connection) in the sidebar. Enter a connection name, host, port and username. The default SSH port is 22. Use automatic authentication or choose a password or private key. For rotating passwords, select **动态密码（每次输入）** (Prompt each time). For multi-step login prompts, choose **交互式认证** (Keyboard-interactive authentication).
 2. If you use a jump host, save a direct connection to it first. Select that connection under **SSH 跳板** (SSH jump host) on the destination server. Under **服务器分组** (Server group), select an existing group or enter a new name. Collapsing a group keeps its connections open.
 3. Under **作业调度系统** (Job scheduler), select Slurm or LSF. For log monitoring alone, choose **关闭队列查询，仅监控目录日志** (Disable queue queries and monitor log files only).
 4. Click **保存并连接** (Save and connect). Verify the SHA-256 host key fingerprint against a trusted reference from your cluster administrator before accepting it. Verify the jump host and destination separately. If a saved fingerprint changes, stop and check with the administrator.
 
 **连接** (Connect) and **保存并连接** (Save and connect) leave you on the current page. Click a server name once to see its resources. **Double-click the name to open a terminal.** If the server is offline, ResearchSSH connects first. Use **新建终端** (New terminal) for another tab. The plug icon connects or disconnects the server.
+
+### Import servers and manage keys
+
+1. In **添加服务器** (Add server), choose **导入 .ssh/config** and open your UTF-8 OpenSSH configuration file. Preview the results and select groups or individual servers, up to 200 at a time. Existing names are unchecked by default. Importing adds connections and preserves your existing entries.
+2. Check the first matching `IdentityFile` path for each host. The importer supports wildcard rules, group comments and a single `ProxyJump` hop. Move the relevant Host entries into one file if you use `Include` or `Match`. The preview flags and skips connections with unsupported proxies or jump hosts.
+3. Under **设置 → SSH 认证 → 私钥文件** (Settings → SSH authentication → Private keys), choose a shared key or approve the use of default keys. Automatic authentication tries the server key, shared key and approved default keys in that order. If key authentication fails and the server allows passwords, it tries the saved password, then prompts as needed. Complete any additional verification required by the server.
+4. Choose **批量修改认证方式** (Change authentication in bulk) to apply a method to selected servers or groups. Switching between password and automatic login keeps the saved login password. Other changes can remove incompatible credentials.
+
+![Preview of a simulated OpenSSH configuration with groups and individual hosts](./images/group-import.png)
+
+### Use a local network and a VPN together
+
+Sign in to your organization's VPN first. Right-click a group or click its network icon. Assign Ethernet or Wi-Fi to the local group and the VPN adapter to the remote group. For an individual server, **网络出口** (Network interface) lets you follow the group, pick an adapter or use system routing. Changes take effect on the next connection. Existing sessions stay open.
+
+A selected adapter needs a distinct, usable IPv4 address. ResearchSSH stops the connection if the adapter is unavailable or the address is ambiguous. It leaves system routes and VPN sign-in to your computer and VPN client. Follow your organization's network policies.
+
+You can also configure an unauthenticated SOCKS5, HTTPS or HTTP CONNECT proxy per server. If you select an adapter, ResearchSSH uses it to reach the proxy. For a jump connection, set the adapter and proxy on the jump host.
+
+### Connect a group and switch tabs
+
+Click **连接组** (Connect group) to open terminals and the file manager. ResearchSSH reuses active terminals and continues to the next server if one fails. **停止** (Stop) leaves the sessions already opened intact. Use `Ctrl+Tab` to move forward or `Ctrl+Shift+Tab` to move back. Both wrap around. Switching between servers in the group restores each server's directory.
 
 ### Choose a queue for your job
 
@@ -97,6 +120,8 @@ Click **文件** (Files) at the top right to open **文件管理器** (File mana
 
 ![Terminal and remote file manager open in the same simulated calculation directory](./images/terminal-files.png)
 
+**Open the current directory in WinSCP on Windows.** Click **WinSCP** at the bottom right of the file manager. Choose the installed WinSCP.exe if prompted. WinSCP establishes a separate SFTP session. Verify the host and sign in again. ResearchSSH does not send passwords, private key contents or passphrases to WinSCP. Keep ResearchSSH open when using a specific adapter or an HTTPS proxy.
+
 When transferring a single regular file of at least 8 MiB, you can select **暂停** (Pause) once the first writes are confirmed. Reconnect and select **校验续传** (Verify and resume) to continue. Completed, failed, cancelled and skipped entries disappear after 60 seconds. Failed transfers with partial data remain accessible under **可续传** (Resumable).
 
 ### Work with terminals
@@ -106,6 +131,7 @@ Right-click inside the terminal to copy, paste, find text or jump between comman
 | Terminal shortcut | Windows | Mac |
 | --- | --- | --- |
 | Copy / paste | `Ctrl+Shift+C` / `Ctrl+Shift+V` | `⌘C` / `⌘V` |
+| Next / previous tab (wraps) | `Ctrl+Tab` / `Ctrl+Shift+Tab` | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
 | Find | `Ctrl+Shift+F` | `⌘⇧F` |
 | Previous / next command | `Ctrl+Shift+←` / `Ctrl+Shift+→` | `⌘⇧←` / `⌘⇧→` |
 | Duplicate session | `Ctrl+Shift+D` | `⌘⇧D` |
@@ -183,7 +209,11 @@ If you resubmit in the same directory, choose **编辑任务** (Edit task) to li
 
 ## 6. Settings and troubleshooting
 
-Open **设置** (Settings) at the bottom right to check the version, adjust the theme and terminal font, or toggle completion notifications. **导出配置** (Export configuration) saves connection and task settings without credentials. After importing, supply credentials and verify the host fingerprints again.
+Open **设置** (Settings) at the bottom right to check the version, adjust the theme and terminal font, or toggle completion notifications.
+
+**Move to another computer.** Use **导出配置** (Export configuration) to save a copy of `Research.json`, then choose **导入配置** (Import configuration) on the new computer. ResearchSSH also maintains a copy in its local data folder. It includes connections, groups, adapter IDs, proxies, jump hosts, authentication methods, key paths, monitored tasks and preferences. Keep this file private. Addresses, usernames and notes are stored in plain text.
+
+Importing adds connections and tasks and updates global settings. Groups with matching names keep their local routing rules. Check the new computer's adapters and key paths. Transfer keys separately, supply passwords as needed and verify host fingerprints again. The file excludes passwords, private key contents, passphrases, host fingerprints and calculation history.
 
 | Problem | First checks |
 | --- | --- |

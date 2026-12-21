@@ -1,20 +1,20 @@
 # ResearchSSH 使用指南
 
-[返回下载首页](./README.md) · [English guide](./GUIDE.en.md) · v1.7.18 · Windows 10 / 11 x64 · macOS 13 及以上
+[返回下载首页](./README.md) · [English guide](./GUIDE.en.md) · v1.9.0 · Windows 10 / 11 x64 · macOS 13 及以上
 
 连接集群后，**单击服务器名**查看可用队列和资源，**双击服务器名**打开终端。点右上角「文件」传递输入文件和结果，在「任务中心」跟踪 VASP、KMC、GPUMD、NEP、MC 和批量优化的进度。SSH、文件传输和队列查询均可独立使用。
 
 ## 1. 安装与升级
 
-**从 v1.7.12 升级**时，请先手动下载并安装 v1.7.18。此后可在「设置」中检查更新。
+**从 v1.7.12 升级**时，请先手动下载并安装 v1.9.0。此后可在「设置」中检查更新。
 
 从下表下载与你的电脑匹配的安装包和校验文件。以下命令假设安装包保存在默认的「下载」文件夹，文件名未改动。将命令输出的 64 位十六进制值与同一行校验文件中的 SHA-256 逐位比对，字母大小写不影响结果。**若不一致，请勿打开，先从[发布页](https://github.com/maoxl123/ResearchSSH/releases/latest)重新下载。**
 
 | 系统 | 安装包 | 校验文件 |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [ResearchSSH-Setup-1.7.18-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-Setup-1.7.18-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-Setup-1.7.18-x64.exe.sha256) |
-| macOS 13 及以上 · Apple 芯片 | [ResearchSSH-1.7.18-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-arm64.zip.sha256) |
-| macOS 13 及以上 · Intel 处理器 | [ResearchSSH-1.7.18-mac-x64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.7.18/ResearchSSH-1.7.18-mac-x64.zip.sha256) |
+| Windows 10 / 11 x64 | [ResearchSSH-Setup-1.9.0-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe.sha256) |
+| macOS 13 及以上 · Apple 芯片 | [ResearchSSH-1.9.0-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip.sha256) |
+| macOS 13 及以上 · Intel 处理器 | [ResearchSSH-1.9.0-mac-x64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip.sha256) |
 
 ### macOS
 
@@ -22,8 +22,8 @@
 2. 打开系统自带的「终端」，按机型运行下面对应的一行，校验原始 ZIP 文件。
 
    ```sh
-   shasum -a 256 ~/Downloads/ResearchSSH-1.7.18-mac-arm64.zip
-   shasum -a 256 ~/Downloads/ResearchSSH-1.7.18-mac-x64.zip
+   shasum -a 256 ~/Downloads/ResearchSSH-1.9.0-mac-arm64.zip
+   shasum -a 256 ~/Downloads/ResearchSSH-1.9.0-mac-x64.zip
    ```
 
 3. 核对无误后，在访达中双击 ZIP 解压，将 `ResearchSSH.app` 拖入「应用程序」，再从那里打开。
@@ -35,7 +35,7 @@ Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也�
 在 PowerShell 中运行以下命令。
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 "$HOME\Downloads\ResearchSSH-Setup-1.7.18-x64.exe").Hash
+(Get-FileHash -Algorithm SHA256 "$HOME\Downloads\ResearchSSH-Setup-1.9.0-x64.exe").Hash
 ```
 
 安装包未签名，Windows 可能显示「未知发布者」。确认来源并核对校验值后运行安装包。首次安装可点「浏览」选择位置，核对最终路径，选用当前用户可写的本地空目录。
@@ -53,14 +53,37 @@ Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也�
 
 在右下角「设置」点「检查更新」。默认每天检查一次 GitHub 正式版。发现新版时，点提醒中的「查看更新」，或通过带蓝点的「设置」查看。「更新说明」打开发布页，「下载更新」通过浏览器下载适合本机的安装包。下载后仍需手动校验、退出和安装。关闭「自动检查更新」后，仍可手动检查。
 
+升级后首次打开首页时，会显示一次「本次更新」。点击设置顶部的版本号即可离线回看。
+
 ## 2. 连接集群
 
-1. 点左栏「新建连接」，填写名称、主机、端口和用户名。SSH 默认端口为 22。可选密码或私钥，轮换密码可选「动态密码（每次输入）」，需要多轮登录提示时选「交互式认证」。
+1. 点左栏「新建连接」，填写名称、主机、端口和用户名。SSH 默认端口为 22。默认使用自动认证，也可指定密码或私钥。轮换密码可选「动态密码（每次输入）」，需要多轮登录提示时选「交互式认证」。
 2. 如需跳板，先保存跳板机的直连配置，再在目标服务器的「SSH 跳板」中选它。可以在「服务器分组」里选已有组或输入新组名。点侧栏组名可折叠，不影响连接。
 3. 在「作业调度系统」中选 Slurm 或 LSF。只读计算日志时可选「关闭队列查询，仅监控目录日志」。
 4. 点「保存并连接」。通过管理员提供的可信渠道核对主机的 SHA-256 指纹，确认一致再信任。跳板和目标主机要分别核对。若已保存的指纹发生变化，先停止连接并向管理员确认。
 
 「保存并连接」和左栏插头的「连接」都会保留当前页面。单击服务器名查看资源，双击打开终端，离线时会先连接。要再开一个标签，点顶栏「新建终端」。
+
+### 导入已有服务器与管理私钥
+
+1. 在「添加服务器」中点「导入 .ssh/config」，选择 UTF-8 的 OpenSSH 配置。预览后按组或逐台勾选，每批最多 200 台。同名连接默认不选，导入会新增连接，保留已有配置。
+2. 如果使用 `IdentityFile`，核对本机私钥路径。每个连接只取首个匹配路径。可识别通配规则、分组注释和一级 `ProxyJump`。不支持 `Include` 和 `Match`，请先将所需的 Host 规则整理到单一文件。无法识别的代理或跳板会提示并跳过。
+3. 在「设置 → SSH 认证 → 私钥文件」选择共享私钥或授权默认私钥。自动认证依次尝试服务器专用私钥、全局私钥和已授权的默认私钥。若服务器允许密码且密钥登录未成功，会尝试保存的登录密码，必要时再询问。服务器要求的二次验证仍需完成。
+4. 已有服务器可在「批量修改认证方式」中按组设置。密码与自动认证互切时保留登录密码。切换至其他方式会清除不兼容的凭据。
+
+![使用模拟服务器预览 OpenSSH 配置，按分组勾选连接](./images/group-import.png)
+
+### 同时使用本地网络和 VPN
+
+先按单位要求登录 VPN。右键侧栏组名或点组名右侧的网络图标，给本地服务器组选择以太网或 Wi-Fi，给远程组选择对应的 VPN 网卡。单台服务器可在「网络出口」选择跟随分组、指定网卡或跟随系统。设置在下次连接生效，当前会话保持连接。
+
+指定出口需要可用的 IPv4 地址。网卡离线或地址无法区分时，连接会停止。ResearchSSH 不修改系统路由，不负责 VPN 登录或续期。网络策略仍由所在单位管理。
+
+单台连接支持免认证的 SOCKS5、HTTPS 和 HTTP CONNECT 代理。代理与指定网卡同时启用时，通过这张网卡连接代理。使用跳板时，在跳板服务器上设置代理与出口。
+
+### 一键连接与切换
+
+点「连接组」依次打开终端和文件管理器。已有终端会复用，单台失败后继续连接下一台。「停止」只停止后续连接。按 `Ctrl+Tab` 切到下一个终端标签，按 `Ctrl+Shift+Tab` 切到上一个，首尾循环。切换组内服务器时会恢复各自的浏览目录。
 
 ### 如何选择提交队列
 
@@ -96,6 +119,8 @@ Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也�
 
 单独传输至少 8 MiB 的普通文件时，写入进度得到确认后可以点「暂停」。稍后重新连接，点「校验续传」。完成、失败、取消或跳过的记录会在 60 秒后隐藏。带断点的失败项可在「可续传」中找回。
 
+**在 Windows 中使用 WinSCP**　点击文件管理器右下角的「WinSCP」。首次使用时可能需要选择已安装的 WinSCP.exe。它会独立建立 SFTP 连接并打开当前目录，需单独核实主机和登录。ResearchSSH 不传递密码、私钥内容或口令。使用指定网卡或 HTTPS 代理时需保持 ResearchSSH 运行。
+
 ### 终端与分屏
 
 在终端按集群要求提交作业，记下返回的作业号。底栏「平均延迟」约每 5 秒更新一次，显示当前 SSH 连接最近最多 5 次有效往返的平均耗时。显示「—」时暂无有效读数。
@@ -104,6 +129,7 @@ Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也�
 
 | 终端快捷键 | Windows | Mac |
 | --- | --- | --- |
+| 下一个 / 上一个标签，首尾循环 | `Ctrl+Tab` / `Ctrl+Shift+Tab` | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
 | 复制 / 粘贴 | `Ctrl+Shift+C` / `Ctrl+Shift+V` | `⌘C` / `⌘V` |
 | 查找 | `Ctrl+Shift+F` | `⌘⇧F` |
 | 转到上个 / 下个命令 | `Ctrl+Shift+←` / `Ctrl+Shift+→` | `⌘⇧←` / `⌘⇧→` |
@@ -181,7 +207,11 @@ Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也�
 
 ## 6. 设置与常见问题
 
-右下角「设置」可查看版本、调整外观和终端字体、开关任务完成通知。「导出配置」可保存连接与任务设置，不含凭据。导入后需重新提供凭据并核实主机。
+右下角「设置」可查看版本、调整外观和终端字体、开关任务完成通知。
+
+**换电脑时**，用「导出配置」另存 `Research.json`，在新电脑选择「导入配置」。该文件会在本机数据目录自动更新，包含连接、分组、网卡标识、代理、跳板、认证方式、私钥路径、监控任务和工作台偏好。服务器地址、账号和备注为明文，请妥善保管。
+
+导入会新增连接和任务，更新全局设置。同名分组保留本机规则，请核对新电脑的网卡与私钥路径。另行迁移私钥，按需重新输入密码并核实主机指纹。文件不包含登录密码、私钥内容、私钥口令、主机指纹或计算历史。
 
 | 遇到的问题 | 先做什么 |
 | --- | --- |
