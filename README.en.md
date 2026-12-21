@@ -11,11 +11,10 @@ ResearchSSH is an SSH client for research clusters. In one window, you can **fin
 | --- | --- | --- |
 | Windows 10 / 11 x64 | [Windows installer](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe.sha256) |
 | macOS 13 or later · Apple silicon | [Mac arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip.sha256) |
-| macOS 13 or later · Intel | [Mac x64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip.sha256) |
 
 **Upgrading?** Use **设置 → 检查更新** (Settings → Check for updates). On v1.7.12, download the package manually from the table above. Save your work, wait for transfers to finish and quit the old version. On Windows, quit from the system tray.
 
-On your Mac, choose Apple menu → **About This Mac** to check the chip or processor. Both Mac builds use ad hoc signatures only. They lack Developer ID signatures and Apple notarization. See the [installation and verification instructions](./GUIDE.en.md#1-install-or-upgrade) before opening the app.
+The Mac download requires Apple silicon. Choose Apple menu → **About This Mac** to check your chip. The Mac app uses an ad hoc signature and has no Developer ID signature or Apple notarization. See the [installation and verification instructions](./GUIDE.en.md#1-install-or-upgrade) before opening the app.
 
 ## v1.9.0 · Work across clusters
 

@@ -11,11 +11,10 @@ ResearchSSH 是一款面向科研集群的 SSH 客户端。在同一个窗口里
 | --- | --- | --- |
 | Windows 10 / 11 x64 | [Windows 安装包](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe.sha256) |
 | macOS 13 及以上 · Apple 芯片 | [Mac 版 arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip.sha256) |
-| macOS 13 及以上 · Intel 处理器 | [Mac 版 x64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip.sha256) |
 
 **已有用户**可在「设置 → 检查更新」获取安装包。v1.7.12 请从上表手动下载。安装前保存工作、等待传输结束并完全退出旧版。Windows 用户需从系统托盘退出。
 
-在 Mac 上，打开苹果菜单 →「关于本机」查看芯片或处理器。Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也未经 Apple 公证。首次打开前请阅读[安装与校验说明](./GUIDE.md#1-安装与升级)。
+Mac 版适用于 Apple 芯片。通过苹果菜单 →「关于本机」核对芯片型号。Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也未经 Apple 公证。首次打开前请阅读[安装与校验说明](./GUIDE.md#1-安装与升级)。
 
 ## v1.9.0 · 同时使用多个集群
 

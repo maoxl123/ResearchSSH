@@ -1,6 +1,6 @@
 # ResearchSSH user guide
 
-[Download and overview](./README.en.md) · [中文指南](./GUIDE.md) · v1.9.0 · Windows 10 / 11 x64 · macOS 13 or later
+[Download and overview](./README.en.md) · [中文指南](./GUIDE.md) · v1.9.0 · Windows 10 / 11 x64 · macOS 13 or later on Apple silicon
 
 **The app and the Windows installer use Simplified Chinese.** This guide pairs English instructions with the Chinese labels you will see on screen.
 
@@ -16,21 +16,19 @@ Download the package and checksum file for your system. The commands below assum
 | --- | --- | --- |
 | Windows 10 / 11 x64 | [ResearchSSH-Setup-1.9.0-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe.sha256) |
 | macOS 13 or later · Apple silicon | [ResearchSSH-1.9.0-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip.sha256) |
-| macOS 13 or later · Intel | [ResearchSSH-1.9.0-mac-x64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip.sha256) |
 
 ### macOS
 
-1. Choose Apple menu → **About This Mac**. If **Chip** shows an Apple M-series chip, choose `arm64`. If **Processor** shows Intel, choose `x64`.
-2. Open Terminal on your Mac and run only the line matching your ZIP file.
+1. Choose Apple menu → **About This Mac** and confirm that the Mac uses Apple silicon. Download the `arm64` ZIP.
+2. Open Terminal and run this command to verify the ZIP file.
 
    ```sh
    shasum -a 256 ~/Downloads/ResearchSSH-1.9.0-mac-arm64.zip
-   shasum -a 256 ~/Downloads/ResearchSSH-1.9.0-mac-x64.zip
    ```
 
 3. Once the checksum matches, double-click the ZIP in Finder. Drag `ResearchSSH.app` into Applications and open it from there.
 
-Both Mac builds use ad hoc signatures only. They lack Developer ID signatures and Apple notarization. A checksum verifies the downloaded contents but cannot establish the developer’s identity. If macOS cannot verify the developer, read [Apple’s guidance on opening apps safely](https://support.apple.com/en-us/102445). Proceed only if you trust the source and keep system protections enabled. Stop if macOS reports that the app is harmful or damaged.
+The Mac app uses an ad hoc signature and has no Developer ID signature or Apple notarization. A checksum verifies the downloaded contents but cannot establish the developer’s identity. If macOS cannot verify the developer, read [Apple’s guidance on opening apps safely](https://support.apple.com/en-us/102445). Proceed only if you trust the source and keep system protections enabled. Stop if macOS reports that the app is harmful or damaged.
 
 ### Windows
 

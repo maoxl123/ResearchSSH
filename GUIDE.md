@@ -1,6 +1,6 @@
 # ResearchSSH 使用指南
 
-[返回下载首页](./README.md) · [English guide](./GUIDE.en.md) · v1.9.0 · Windows 10 / 11 x64 · macOS 13 及以上
+[返回下载首页](./README.md) · [English guide](./GUIDE.en.md) · v1.9.0 · Windows 10 / 11 x64 · Apple 芯片 Mac（macOS 13 及以上）
 
 连接集群后，**单击服务器名**查看可用队列和资源，**双击服务器名**打开终端。点右上角「文件」传递输入文件和结果，在「任务中心」跟踪 VASP、KMC、GPUMD、NEP、MC 和批量优化的进度。SSH、文件传输和队列查询均可独立使用。
 
@@ -14,16 +14,14 @@
 | --- | --- | --- |
 | Windows 10 / 11 x64 | [ResearchSSH-Setup-1.9.0-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe.sha256) |
 | macOS 13 及以上 · Apple 芯片 | [ResearchSSH-1.9.0-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip.sha256) |
-| macOS 13 及以上 · Intel 处理器 | [ResearchSSH-1.9.0-mac-x64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-x64.zip.sha256) |
 
 ### macOS
 
-1. 打开苹果菜单 →「关于本机」。若「芯片」显示 Apple M 系列，选 `arm64`。若「处理器」显示 Intel，选 `x64`。
-2. 打开系统自带的「终端」，按机型运行下面对应的一行，校验原始 ZIP 文件。
+1. 打开苹果菜单 →「关于本机」，确认电脑使用 Apple 芯片，并下载 `arm64` 版。
+2. 打开系统自带的「终端」，运行以下命令校验原始 ZIP 文件。
 
    ```sh
    shasum -a 256 ~/Downloads/ResearchSSH-1.9.0-mac-arm64.zip
-   shasum -a 256 ~/Downloads/ResearchSSH-1.9.0-mac-x64.zip
    ```
 
 3. 核对无误后，在访达中双击 ZIP 解压，将 `ResearchSSH.app` 拖入「应用程序」，再从那里打开。
