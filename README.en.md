@@ -5,23 +5,28 @@
 
 ResearchSSH is an SSH client for research clusters. In one window, you can **find queues with available resources**, **see progress plots for individual calculations** and **quickly upload inputs and download results**.
 
-**v1.9.0** · Simplified Chinese interface · Free to download and use
+**v1.9.1** · Simplified Chinese interface · Free to download and use
 
 | System | Download | Checksum |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [Windows installer](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe.sha256) |
-| macOS 13 or later · Apple silicon | [Mac arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip.sha256) |
+| Windows 10 / 11 x64 | [Windows installer](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-Setup-1.9.1-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-Setup-1.9.1-x64.exe.sha256) |
+| macOS 13 or later · Apple silicon | [Mac arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-1.9.1-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-1.9.1-mac-arm64.zip.sha256) |
 
 **Upgrading?** Use **设置 → 检查更新** (Settings → Check for updates). On v1.7.12, download the package manually from the table above. Save your work, wait for transfers to finish and quit the old version. On Windows, quit from the system tray.
 
 The Mac download requires Apple silicon. Choose Apple menu → **About This Mac** to check your chip. The Mac app uses an ad hoc signature and has no Developer ID signature or Apple notarization. See the [installation and verification instructions](./GUIDE.en.md#1-install-or-upgrade) before opening the app.
 
-## v1.9.0 · Work across clusters
+## v1.9.1 · What’s new
 
-- **Connect a group.** Import hosts from `.ssh/config`, assign shared keys and open a group of terminals. The file manager remembers the directory for each server.
-- **Switch tabs.** Press `Ctrl+Tab` to move forward or `Ctrl+Shift+Tab` to move back. Both shortcuts wrap around.
-- **Choose a network.** Assign a local or connected VPN adapter to a group. Override it per server or add a proxy or jump host.
-- **Move your settings.** Export `Research.json` from Settings. On Windows you can also open the current remote directory in WinSCP.
+- **Credits for each feature (Contributor: maoxl123)** Each feature in What’s New now lists its contributors. Click the version number in Settings to read the notes again.
+
+### Features in the 1.9 series
+
+- **Switch terminals (Contributor: maoxl123)** Use `Ctrl+Tab` and `Ctrl+Shift+Tab` to cycle forward and back in tab order. On Mac, use Control for both.
+- **Connect a group (Contributor: Alreschia)** Open a group of terminals in one click. The file manager remembers the last directory for each server.
+- **Choose a network adapter (Contributor: maoxl123)** Assign a local or connected VPN adapter to a group and override it per server.
+- **Import and authenticate (Contributor: Alreschia)** Import servers from `.ssh/config`, manage shared keys and configure proxies.
+- **Move your settings (Contributors: Alreschia, maoxl123)** Move connections, group network settings, monitored tasks and preferences with `Research.json`.
 
 See [connection and network settings](./GUIDE.en.md#2-connect-to-a-cluster) and [terminal shortcuts](./GUIDE.en.md#work-with-terminals).
 

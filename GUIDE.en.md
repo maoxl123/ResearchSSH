@@ -1,6 +1,6 @@
 # ResearchSSH user guide
 
-[Download and overview](./README.en.md) · [中文指南](./GUIDE.md) · v1.9.0 · Windows 10 / 11 x64 · macOS 13 or later on Apple silicon
+[Download and overview](./README.en.md) · [中文指南](./GUIDE.md) · v1.9.1 · Windows 10 / 11 x64 · macOS 13 or later on Apple silicon
 
 **The app and the Windows installer use Simplified Chinese.** This guide pairs English instructions with the Chinese labels you will see on screen.
 
@@ -8,14 +8,14 @@ Click a **server name** to check queue availability and resources, open **文件
 
 ## 1. Install or upgrade
 
-**Upgrading from v1.7.12?** Download v1.9.0 manually using the links below. Verify the package, then follow [Closing the window and upgrading](#closing-the-window-and-upgrading). The new version can check for future updates.
+**Upgrading from v1.7.12?** Download v1.9.1 manually using the links below. Verify the package, then follow [Closing the window and upgrading](#closing-the-window-and-upgrading). The new version can check for future updates.
 
 Download the package and checksum file for your system. The commands below assume the original filename in your default Downloads folder. Compare all 64 hexadecimal characters in the output with the SHA-256 value in the matching checksum file. Letter case does not matter. **If the values differ, stop and download a fresh copy from the [release page](https://github.com/maoxl123/ResearchSSH/releases/latest).**
 
 | System | Package | Checksum |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [ResearchSSH-Setup-1.9.0-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe.sha256) |
-| macOS 13 or later · Apple silicon | [ResearchSSH-1.9.0-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip.sha256) |
+| Windows 10 / 11 x64 | [ResearchSSH-Setup-1.9.1-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-Setup-1.9.1-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-Setup-1.9.1-x64.exe.sha256) |
+| macOS 13 or later · Apple silicon | [ResearchSSH-1.9.1-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-1.9.1-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-1.9.1-mac-arm64.zip.sha256) |
 
 ### macOS
 
@@ -23,7 +23,7 @@ Download the package and checksum file for your system. The commands below assum
 2. Open Terminal and run this command to verify the ZIP file.
 
    ```sh
-   shasum -a 256 ~/Downloads/ResearchSSH-1.9.0-mac-arm64.zip
+   shasum -a 256 ~/Downloads/ResearchSSH-1.9.1-mac-arm64.zip
    ```
 
 3. Once the checksum matches, double-click the ZIP in Finder. Drag `ResearchSSH.app` into Applications and open it from there.
@@ -35,7 +35,7 @@ The Mac app uses an ad hoc signature and has no Developer ID signature or Apple 
 Run this command in PowerShell.
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 "$HOME\Downloads\ResearchSSH-Setup-1.9.0-x64.exe").Hash
+(Get-FileHash -Algorithm SHA256 "$HOME\Downloads\ResearchSSH-Setup-1.9.1-x64.exe").Hash
 ```
 
 Windows may show an unknown publisher because the installer is unsigned. After verifying the source and checksum, run the installer. For a first installation, select **浏览** (Browse) to change the location. Check that the final path points to an empty local folder you can write to, then select **立即安装** (Install now).
@@ -55,7 +55,7 @@ Open **设置 → 检查更新** (Settings → Check for updates). By default, R
 
 When a notification appears, choose **查看更新** (View update) or **稍后提醒** (Remind me later). In Settings, **更新说明** (Release notes) opens the release page and **下载更新** (Download update) opens the download for your platform in your browser. Checking and downloading keep your sessions open. Verify the new package and quit the app before installing it.
 
-The first time you open the home screen after upgrading, **本次更新** (What's new) shows the changes for this version. Click the version number in Settings to read them again, even offline.
+The first time you open the home screen after upgrading, **本次更新** (What's new) lists the changes for this version and the contributors to each feature. Click the version number in Settings to read them again, even offline.
 
 ## 2. Connect to a cluster
 

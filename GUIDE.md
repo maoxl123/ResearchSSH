@@ -1,19 +1,19 @@
 # ResearchSSH 使用指南
 
-[返回下载首页](./README.md) · [English guide](./GUIDE.en.md) · v1.9.0 · Windows 10 / 11 x64 · Apple 芯片 Mac（macOS 13 及以上）
+[返回下载首页](./README.md) · [English guide](./GUIDE.en.md) · v1.9.1 · Windows 10 / 11 x64 · Apple 芯片 Mac（macOS 13 及以上）
 
 连接集群后，**单击服务器名**查看可用队列和资源，**双击服务器名**打开终端。点右上角「文件」传递输入文件和结果，在「任务中心」跟踪 VASP、KMC、GPUMD、NEP、MC 和批量优化的进度。SSH、文件传输和队列查询均可独立使用。
 
 ## 1. 安装与升级
 
-**从 v1.7.12 升级**时，请先手动下载并安装 v1.9.0。此后可在「设置」中检查更新。
+**从 v1.7.12 升级**时，请先手动下载并安装 v1.9.1。此后可在「设置」中检查更新。
 
 从下表下载与你的电脑匹配的安装包和校验文件。以下命令假设安装包保存在默认的「下载」文件夹，文件名未改动。将命令输出的 64 位十六进制值与同一行校验文件中的 SHA-256 逐位比对，字母大小写不影响结果。**若不一致，请勿打开，先从[发布页](https://github.com/maoxl123/ResearchSSH/releases/latest)重新下载。**
 
 | 系统 | 安装包 | 校验文件 |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [ResearchSSH-Setup-1.9.0-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe.sha256) |
-| macOS 13 及以上 · Apple 芯片 | [ResearchSSH-1.9.0-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip.sha256) |
+| Windows 10 / 11 x64 | [ResearchSSH-Setup-1.9.1-x64.exe](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-Setup-1.9.1-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-Setup-1.9.1-x64.exe.sha256) |
+| macOS 13 及以上 · Apple 芯片 | [ResearchSSH-1.9.1-mac-arm64.zip](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-1.9.1-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-1.9.1-mac-arm64.zip.sha256) |
 
 ### macOS
 
@@ -21,7 +21,7 @@
 2. 打开系统自带的「终端」，运行以下命令校验原始 ZIP 文件。
 
    ```sh
-   shasum -a 256 ~/Downloads/ResearchSSH-1.9.0-mac-arm64.zip
+   shasum -a 256 ~/Downloads/ResearchSSH-1.9.1-mac-arm64.zip
    ```
 
 3. 核对无误后，在访达中双击 ZIP 解压，将 `ResearchSSH.app` 拖入「应用程序」，再从那里打开。
@@ -33,7 +33,7 @@ Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也�
 在 PowerShell 中运行以下命令。
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 "$HOME\Downloads\ResearchSSH-Setup-1.9.0-x64.exe").Hash
+(Get-FileHash -Algorithm SHA256 "$HOME\Downloads\ResearchSSH-Setup-1.9.1-x64.exe").Hash
 ```
 
 安装包未签名，Windows 可能显示「未知发布者」。确认来源并核对校验值后运行安装包。首次安装可点「浏览」选择位置，核对最终路径，选用当前用户可写的本地空目录。
@@ -51,7 +51,7 @@ Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也�
 
 在右下角「设置」点「检查更新」。默认每天检查一次 GitHub 正式版。发现新版时，点提醒中的「查看更新」，或通过带蓝点的「设置」查看。「更新说明」打开发布页，「下载更新」通过浏览器下载适合本机的安装包。下载后仍需手动校验、退出和安装。关闭「自动检查更新」后，仍可手动检查。
 
-升级后首次打开首页时，会显示一次「本次更新」。点击设置顶部的版本号即可离线回看。
+升级后首次打开首页时，会显示一次「本次更新」，每个功能名称后都标明了贡献者。点击设置顶部的版本号即可离线回看。
 
 ## 2. 连接集群
 

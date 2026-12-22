@@ -5,23 +5,28 @@
 
 ResearchSSH 是一款面向科研集群的 SSH 客户端。在同一个窗口里，你可以**查看可用队列与计算资源**、**用曲线跟踪单个任务的计算进度**，也可以**快速上传输入文件、下载计算结果**。
 
-**v1.9.0** · 简体中文界面 · 免费下载使用
+**v1.9.1** · 简体中文界面 · 免费下载使用
 
 | 系统 | 下载 | 校验 |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [Windows 安装包](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-Setup-1.9.0-x64.exe.sha256) |
-| macOS 13 及以上 · Apple 芯片 | [Mac 版 arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.0/ResearchSSH-1.9.0-mac-arm64.zip.sha256) |
+| Windows 10 / 11 x64 | [Windows 安装包](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-Setup-1.9.1-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-Setup-1.9.1-x64.exe.sha256) |
+| macOS 13 及以上 · Apple 芯片 | [Mac 版 arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-1.9.1-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-1.9.1-mac-arm64.zip.sha256) |
 
 **已有用户**可在「设置 → 检查更新」获取安装包。v1.7.12 请从上表手动下载。安装前保存工作、等待传输结束并完全退出旧版。Windows 用户需从系统托盘退出。
 
 Mac 版适用于 Apple 芯片。通过苹果菜单 →「关于本机」核对芯片型号。Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也未经 Apple 公证。首次打开前请阅读[安装与校验说明](./GUIDE.md#1-安装与升级)。
 
-## v1.9.0 · 同时使用多个集群
+## v1.9.1 · 本次更新
 
-- **导入和连接**　从 `.ssh/config` 批量导入服务器，设置共享私钥。点击「连接组」依次打开终端，每台服务器分别保留浏览目录。
-- **切换终端**　`Ctrl+Tab` 前进，`Ctrl+Shift+Tab` 后退，按标签排列顺序循环切换。
-- **设置网络**　右键组名可指定本地网卡或已登录的 VPN 网卡。单台服务器可另设出口、代理或 SSH 跳板。
-- **迁移配置**　在设置中导出 `Research.json`。Windows 用户还可以在文件管理器中用 WinSCP 打开当前目录。
+- **更新说明逐项署名（贡献者：maoxl123）**　在「本次更新」里，每个功能名称后都标明了贡献者。点击「设置」顶部的版本号可随时回看。
+
+### 1.9 系列功能
+
+- **快速切换终端（贡献者：maoxl123）**　按 `Ctrl+Tab` 前进，按 `Ctrl+Shift+Tab` 后退，按标签顺序循环切换。Mac 同样使用 Control 键。
+- **一键连接整组服务器（贡献者：Alreschia）**　点击「连接组」依次打开终端。切换终端时，文件管理器会恢复每台服务器的浏览目录。
+- **按组选择网络出口（贡献者：maoxl123）**　右键组名选择本地网卡或已连接的 VPN 网卡，也可为单台服务器指定出口。
+- **批量导入与自动认证（贡献者：Alreschia）**　从 `.ssh/config` 批量导入服务器，管理共享私钥，为各台服务器设置代理。
+- **迁移工作台配置（贡献者：Alreschia、maoxl123）**　用 `Research.json` 迁移连接、分组出口、监控任务和偏好。
 
 详见[连接与网络设置](./GUIDE.md#2-连接集群)和[终端快捷键](./GUIDE.md#终端与分屏)。
 
