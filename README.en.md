@@ -5,22 +5,29 @@
 
 ResearchSSH is an SSH client for research clusters. In one window, you can **find queues with available resources**, **see progress plots for individual calculations** and **quickly upload inputs and download results**.
 
-**v1.9.1** · Simplified Chinese interface · Free to download and use
+**v1.11.0** · Simplified Chinese interface · Free to download and use
 
 | System | Download | Checksum |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [Windows installer](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-Setup-1.9.1-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-Setup-1.9.1-x64.exe.sha256) |
-| macOS 13 or later · Apple silicon | [Mac arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-1.9.1-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-1.9.1-mac-arm64.zip.sha256) |
+| Windows 10 / 11 x64 | [Windows installer](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-Setup-1.11.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-Setup-1.11.0-x64.exe.sha256) |
+| macOS 13 or later · Apple silicon | [Mac arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-1.11.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-1.11.0-mac-arm64.zip.sha256) |
 
-**Upgrading?** Use **设置 → 检查更新** (Settings → Check for updates). On v1.7.12, download the package manually from the table above. Save your work, wait for transfers to finish and quit the old version. On Windows, quit from the system tray.
+**Upgrading?** Use **设置 → 软件更新 → 检查更新** (Settings → Software updates → Check for updates). On v1.7.12, download the package manually from the table above. Save your work, wait for transfers to finish and quit the old version. On Windows, quit from the system tray.
 
 The Mac download requires Apple silicon. Choose Apple menu → **About This Mac** to check your chip. The Mac app uses an ad hoc signature and has no Developer ID signature or Apple notarization. See the [installation and verification instructions](./GUIDE.en.md#1-install-or-upgrade) before opening the app.
 
-## v1.9.1 · What’s new
+## v1.11.0 · What’s new
 
-- **Credits for each feature (Contributor: maoxl123)** Each feature in What’s New now lists its contributors. Click the version number in Settings to read the notes again.
+- **Keep unsaved edits (Contributor: maoxl123)** When you quit, save remote edits to the server or keep a local copy. If the remote file changed, your draft stays open for review.
+- **See jobs and plots together (Contributor: maoxl123)** Keep the job ID, status and progress plot in view in a narrow window or beside the file manager. Check maximum force and electronic step time in the VASP task list.
+- **Inspect the last five steps (Contributor: maoxl123)** Switch between the full VASP plot and its last five steps. Use the arrow keys to compare each value with the threshold and press `Enter` to open the data table.
+- **Keyboard and accessibility (Contributor: maoxl123)** Enlarge interface text up to 200% independently of the terminal font. Review a snapshot of terminal output, adjust screen reader settings and find shortcuts in the app or the Mac menu.
+- **Compare node hardware (Contributor: maoxl123)** Expand a queue to see CPU models, sockets, cores per socket and available GPUs or Hygon DCUs where reported. You can add missing model names locally.
 
-### Features in the 1.9 series
+[See all changes since v1.9.1](https://github.com/maoxl123/ResearchSSH/releases/tag/v1.11.0)
+
+<details>
+<summary>Earlier features and contributors · v1.9</summary>
 
 - **Switch terminals (Contributor: maoxl123)** Use `Ctrl+Tab` and `Ctrl+Shift+Tab` to cycle forward and back in tab order. On Mac, use Control for both.
 - **Connect a group (Contributor: Alreschia)** Open a group of terminals in one click. The file manager remembers the last directory for each server.
@@ -30,9 +37,11 @@ The Mac download requires Apple silicon. Choose Apple menu → **About This Mac*
 
 See [connection and network settings](./GUIDE.en.md#2-connect-to-a-cluster) and [terminal shortcuts](./GUIDE.en.md#work-with-terminals).
 
+</details>
+
 ## Find a queue with room for your job
 
-Compare clusters under **全部服务器** (All servers), then select one to see its Slurm partitions or LSF queues. Check which queues accept submissions, how many nodes are idle, how many cores each node has and how many CPUs and GPUs are available. Click a queue name to view its jobs.
+Compare clusters under **全部服务器** (All servers), then click a server to see its Slurm partitions or LSF queues. Check idle nodes and available CPUs, GPUs or DCUs. Expand **节点配置** (Node configuration) to compare sockets, cores per socket and accelerator models where available. Click a queue name to see its jobs.
 
 In the example below, `short` and `debug` each have 64 CPUs available. On `short`, those CPUs are spread across two 32-core nodes. On `debug`, one 64-core node is idle. Of the two queues, only `debug` has the right node size for a job that needs 64 cores on a single node.
 
@@ -53,7 +62,7 @@ Expand a job to see its directories or array elements. Compare settings, curves 
 
 ![Four VASP jobs with the maximum force curve for the selected calculation](./images/vasp-monitor.png)
 
-In this example, the maximum force for Pt(111) · CO has fallen from 0.864 to 0.042 eV/Å over 25 ionic steps. It remains above the 0.03 eV/Å target. The latest electronic step took 3.42 seconds.
+In the example, the latest electronic step took 3.42 seconds. At ionic step 25 the maximum force is 0.042 eV/Å, still **40% above** the 0.03 eV/Å target. [Inspect the last five steps](./GUIDE.en.md#assess-vasp-progress) to see whether the force is still falling.
 
 ## Work in the terminal and transfer files
 

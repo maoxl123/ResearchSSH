@@ -5,22 +5,29 @@
 
 ResearchSSH 是一款面向科研集群的 SSH 客户端。在同一个窗口里，你可以**查看可用队列与计算资源**、**用曲线跟踪单个任务的计算进度**，也可以**快速上传输入文件、下载计算结果**。
 
-**v1.9.1** · 简体中文界面 · 免费下载使用
+**v1.11.0** · 简体中文界面 · 免费下载使用
 
 | 系统 | 下载 | 校验 |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [Windows 安装包](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-Setup-1.9.1-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-Setup-1.9.1-x64.exe.sha256) |
-| macOS 13 及以上 · Apple 芯片 | [Mac 版 arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-1.9.1-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.9.1/ResearchSSH-1.9.1-mac-arm64.zip.sha256) |
+| Windows 10 / 11 x64 | [Windows 安装包](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-Setup-1.11.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-Setup-1.11.0-x64.exe.sha256) |
+| macOS 13 及以上 · Apple 芯片 | [Mac 版 arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-1.11.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-1.11.0-mac-arm64.zip.sha256) |
 
-**已有用户**可在「设置 → 检查更新」获取安装包。v1.7.12 请从上表手动下载。安装前保存工作、等待传输结束并完全退出旧版。Windows 用户需从系统托盘退出。
+**已有用户**可在「设置 → 软件更新 → 检查更新」获取安装包。v1.7.12 请从上表手动下载。安装前保存工作、等待传输结束并完全退出旧版。Windows 用户需从系统托盘退出。
 
 Mac 版适用于 Apple 芯片。通过苹果菜单 →「关于本机」核对芯片型号。Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也未经 Apple 公证。首次打开前请阅读[安装与校验说明](./GUIDE.md#1-安装与升级)。
 
-## v1.9.1 · 本次更新
+## v1.11.0 · 本次更新
 
-- **更新说明逐项署名（贡献者：maoxl123）**　在「本次更新」里，每个功能名称后都标明了贡献者。点击「设置」顶部的版本号可随时回看。
+- **保护未保存的修改（贡献者：maoxl123）**　退出前可将编辑内容保存到远程或另存到本机。遇到远程文件冲突时保留草稿，方便核对。
+- **任务与曲线同屏（贡献者：maoxl123）**　缩小窗口或打开文件管理器时，仍能对照作业号、状态和进度曲线。VASP 任务可直接查看最大力与电子步用时。
+- **放大最近几步（贡献者：maoxl123）**　在 VASP 曲线上切换「全程」和「最近 5 步」，用方向键逐点查看与阈值的差距，按 `Enter` 打开数值表。
+- **键盘与辅助功能（贡献者：maoxl123）**　界面文字可单独放大到 200%。新增终端读屏选项、输出回看、快捷键帮助和 Mac 菜单。
+- **查看节点配置（贡献者：maoxl123）**　在资源页按队列查看 CPU 型号、插槽和每插槽核数，核对 GPU 与海光 DCU 的型号和可用量。缺失的型号可在本机补充。
 
-### 1.9 系列功能
+[查看自 v1.9.1 以来的全部更新](https://github.com/maoxl123/ResearchSSH/releases/tag/v1.11.0)
+
+<details>
+<summary>往期功能与贡献者 · v1.9</summary>
 
 - **快速切换终端（贡献者：maoxl123）**　按 `Ctrl+Tab` 前进，按 `Ctrl+Shift+Tab` 后退，按标签顺序循环切换。Mac 同样使用 Control 键。
 - **一键连接整组服务器（贡献者：Alreschia）**　点击「连接组」依次打开终端。切换终端时，文件管理器会恢复每台服务器的浏览目录。
@@ -30,9 +37,11 @@ Mac 版适用于 Apple 芯片。通过苹果菜单 →「关于本机」核对�
 
 详见[连接与网络设置](./GUIDE.md#2-连接集群)和[终端快捷键](./GUIDE.md#终端与分屏)。
 
+</details>
+
 ## 提交前，看看哪个队列有空位
 
-点「全部服务器」对比多个集群，再点服务器名查看 Slurm 分区或 LSF 队列。每个队列都列出开放状态、空闲节点、每节点核数和可用的 CPU、GPU。点队列名就能查看其中的作业。
+点「全部服务器」对比集群，再点服务器名查看 Slurm 分区或 LSF 队列。先看空闲节点和可用的 CPU、GPU 或 DCU，再展开「节点配置」核对插槽数、每插槽核数和已识别的加速卡型号。点队列名即可查看作业。
 
 下图中，`short` 和 `debug` 都有 64 个可用 CPU。`short` 的空闲资源分布在两台 32 核节点上，`debug` 则有一台完整的 64 核节点。如果算例要求单节点 64 核，这两个队列中只有 `debug` 的节点规格符合要求。
 
@@ -53,7 +62,7 @@ Mac 版适用于 Apple 芯片。通过苹果菜单 →「关于本机」核对�
 
 ![四个 VASP 任务的进度列表，选中作业下方展开最大力曲线](./images/vasp-monitor.png)
 
-图中的 Pt(111) · CO 已完成 25 个离子步，最大力从 0.864 降到 0.042 eV/Å，仍高于 0.03 eV/Å 的目标。最近一个电子步耗时 3.42 秒。
+图中 Pt(111) · CO 最近一个电子步用了 3.42 秒。第 25 个离子步的最大力为 0.042 eV/Å，比 0.03 eV/Å 的目标**高出 40%**。切换到[最近 5 步](./GUIDE.md#判断-vasp-计算进展)，就能看清最大力是否还在下降。
 
 ## 在终端和计算目录之间切换
 
