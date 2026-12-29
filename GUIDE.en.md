@@ -1,6 +1,6 @@
 # ResearchSSH user guide
 
-[Download and overview](./README.en.md) · [中文指南](./GUIDE.md) · v1.11.0 · Windows 10 / 11 x64 · macOS 13 or later on Apple silicon
+[Download and overview](./README.md) · [中文指南](./GUIDE.md) · v1.11.0 · Windows 10 / 11 x64 · macOS 13 or later on Apple silicon
 
 **The app and the Windows installer use Simplified Chinese.** This guide pairs English instructions with the Chinese labels you will see on screen.
 

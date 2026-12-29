@@ -1,6 +1,6 @@
 # ResearchSSH 使用指南
 
-[返回下载首页](./README.md) · [English guide](./GUIDE.en.md) · v1.11.0 · Windows 10 / 11 x64 · Apple 芯片 Mac（macOS 13 及以上）
+[返回下载首页](./README.zh-CN.md) · [English guide](./GUIDE.en.md) · v1.11.0 · Windows 10 / 11 x64 · Apple 芯片 Mac（macOS 13 及以上）
 
 连接集群后，**单击服务器名**查看可用队列和资源，**双击服务器名**打开终端。点右上角「文件」传递输入文件和结果，在「任务中心」跟踪 VASP、KMC、GPUMD、NEP、MC 和批量优化的进度。SSH、文件传输和队列查询均可独立使用。
 
