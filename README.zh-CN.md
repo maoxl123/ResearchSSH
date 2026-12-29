@@ -5,18 +5,28 @@
 
 ResearchSSH 是一款面向科研集群的 SSH 客户端。在同一个窗口里，你可以**查看可用队列与计算资源**、**用曲线跟踪单个任务的计算进度**，也可以**快速上传输入文件、下载计算结果**。
 
-**v1.11.0** · 简体中文界面 · 免费下载使用
+**v1.12.0** · 简体中文 / English · 免费下载使用
 
 | 系统 | 下载 | 校验 |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [Windows 安装包](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-Setup-1.11.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-Setup-1.11.0-x64.exe.sha256) |
-| macOS 13 及以上 · Apple 芯片 | [Mac 版 arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-1.11.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-1.11.0-mac-arm64.zip.sha256) |
+| Windows 10 / 11 x64 | [Windows 安装包](https://github.com/maoxl123/ResearchSSH/releases/download/v1.12.0/ResearchSSH-Setup-1.12.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.12.0/ResearchSSH-Setup-1.12.0-x64.exe.sha256) |
+| macOS 13 及以上 · Apple 芯片 | [Mac 版 arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.12.0/ResearchSSH-1.12.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.12.0/ResearchSSH-1.12.0-mac-arm64.zip.sha256) |
 
 **已有用户**可在「设置 → 软件更新 → 检查更新」获取安装包。v1.7.12 请从上表手动下载。安装前保存工作、等待传输结束并完全退出旧版。Windows 用户需从系统托盘退出。
 
-Mac 版适用于 Apple 芯片。通过苹果菜单 →「关于本机」核对芯片型号。Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也未经 Apple 公证。首次打开前请阅读[安装与校验说明](./GUIDE.md#1-安装与升级)。
+Mac 版适用于 Apple 芯片。通过苹果菜单 →「关于本机」核对芯片型号。Mac 版仅使用临时签名（ad hoc），未使用 Developer ID 签名，也未经 Apple 公证。本版 Mac 包已通过静态检查，尚未在 Mac 真机验证。首次打开前请阅读[安装与校验说明](./GUIDE.md#1-安装与升级)。
 
-## v1.11.0 · 本次更新
+## v1.12.0 · 本次更新
+
+- **中英文即时切换（贡献者：maoxl123）**　在「设置 → 外观 → 语言」选择简体中文、English 或跟随系统。切换时保留终端连接和编辑草稿。Windows 安装向导可独立选择语言。
+- **批量管理监控（贡献者：maoxl123）**　可同时选择多个作业或整组加入监控。批量移除监控记录时保留服务器上的作业及文件。
+- **文件框选（贡献者：maoxl123）**　在文件列表中按住鼠标左键拖动，一次选中多个文件和文件夹。
+- **修复作业复选框灰显（贡献者：maoxl123）**　Notion 中的服务器名称与本机不同时，作业号、提交分钟和工作目录能唯一匹配的作业也可正常勾选。
+
+[查看发布说明和下载](https://github.com/maoxl123/ResearchSSH/releases/tag/v1.12.0)
+
+<details>
+<summary>往期更新与贡献者 · v1.11.0</summary>
 
 - **保护未保存的修改（贡献者：maoxl123）**　退出前可将编辑内容保存到远程或另存到本机。遇到远程文件冲突时保留草稿，方便核对。
 - **任务与曲线同屏（贡献者：maoxl123）**　缩小窗口或打开文件管理器时，仍能对照作业号、状态和进度曲线。VASP 任务可直接查看最大力与电子步用时。
@@ -25,6 +35,8 @@ Mac 版适用于 Apple 芯片。通过苹果菜单 →「关于本机」核对�
 - **查看节点配置（贡献者：maoxl123）**　在资源页按队列查看 CPU 型号、插槽和每插槽核数，核对 GPU 与海光 DCU 的型号和可用量。缺失的型号可在本机补充。
 
 [查看自 v1.9.1 以来的全部更新](https://github.com/maoxl123/ResearchSSH/releases/tag/v1.11.0)
+
+</details>
 
 <details>
 <summary>往期功能与贡献者 · v1.9</summary>

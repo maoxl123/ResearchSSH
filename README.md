@@ -5,18 +5,28 @@
 
 ResearchSSH is an SSH client for research clusters. In one window, you can **find queues with available resources**, **see progress plots for individual calculations** and **quickly upload inputs and download results**.
 
-**v1.11.0** · Simplified Chinese interface · Free to download and use
+**v1.12.0** · English and Simplified Chinese · Free to download and use
 
 | System | Download | Checksum |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [Windows installer](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-Setup-1.11.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-Setup-1.11.0-x64.exe.sha256) |
-| macOS 13 or later · Apple silicon | [Mac arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-1.11.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.11.0/ResearchSSH-1.11.0-mac-arm64.zip.sha256) |
+| Windows 10 / 11 x64 | [Windows installer](https://github.com/maoxl123/ResearchSSH/releases/download/v1.12.0/ResearchSSH-Setup-1.12.0-x64.exe) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.12.0/ResearchSSH-Setup-1.12.0-x64.exe.sha256) |
+| macOS 13 or later · Apple silicon | [Mac arm64](https://github.com/maoxl123/ResearchSSH/releases/download/v1.12.0/ResearchSSH-1.12.0-mac-arm64.zip) | [SHA-256](https://github.com/maoxl123/ResearchSSH/releases/download/v1.12.0/ResearchSSH-1.12.0-mac-arm64.zip.sha256) |
 
-**Upgrading?** Use **设置 → 软件更新 → 检查更新** (Settings → Software updates → Check for updates). On v1.7.12, download the package manually from the table above. Save your work, wait for transfers to finish and quit the old version. On Windows, quit from the system tray.
+**Upgrading?** Use **Settings → Updates → Check for Updates** (设置 → 软件更新 → 检查更新). On v1.7.12, download the package manually from the table above. Save your work, wait for transfers to finish and quit the old version. On Windows, quit from the system tray.
 
-The Mac download requires Apple silicon. Choose Apple menu → **About This Mac** to check your chip. The Mac app uses an ad hoc signature and has no Developer ID signature or Apple notarization. See the [installation and verification instructions](./GUIDE.en.md#1-install-or-upgrade) before opening the app.
+The Mac download requires Apple silicon. Choose Apple menu → **About This Mac** to check your chip. The Mac app uses an ad hoc signature and has no Developer ID signature or Apple notarization. The Mac package has passed static checks but has not been tested on Mac hardware. See the [installation and verification instructions](./GUIDE.en.md#1-install-or-upgrade) before opening the app.
 
-## v1.11.0 · What’s new
+## v1.12.0 · What’s new
+
+- **Switch languages without reconnecting (Contributor: maoxl123)** Choose English, Simplified Chinese or System default in **Settings → Appearance → Language**. Your sessions and unsaved edits stay open. The Windows installer has a separate language selector.
+- **Manage jobs in batches (Contributor: maoxl123)** Select multiple jobs or a whole group to start monitoring. Remove several entries from the list without cancelling the jobs on the cluster.
+- **Select files by dragging (Contributor: maoxl123)** Drag a selection box across files and folders to work with them together.
+- **Select jobs with a different Notion server name (Contributor: maoxl123)** Checkboxes are available when the job ID, submission minute and working directory uniquely identify a match.
+
+[Release notes and downloads](https://github.com/maoxl123/ResearchSSH/releases/tag/v1.12.0)
+
+<details>
+<summary>Previous release and contributors · v1.11.0</summary>
 
 - **Keep unsaved edits (Contributor: maoxl123)** When you quit, save remote edits to the server or keep a local copy. If the remote file changed, your draft stays open for review.
 - **See jobs and plots together (Contributor: maoxl123)** Keep the job ID, status and progress plot in view in a narrow window or beside the file manager. Check maximum force and electronic step time in the VASP task list.
@@ -25,6 +35,8 @@ The Mac download requires Apple silicon. Choose Apple menu → **About This Mac*
 - **Compare node hardware (Contributor: maoxl123)** Expand a queue to see CPU models, sockets, cores per socket and available GPUs or Hygon DCUs where reported. You can add missing model names locally.
 
 [See all changes since v1.9.1](https://github.com/maoxl123/ResearchSSH/releases/tag/v1.11.0)
+
+</details>
 
 <details>
 <summary>Earlier features and contributors · v1.9</summary>
@@ -41,11 +53,11 @@ See [connection and network settings](./GUIDE.en.md#2-connect-to-a-cluster) and 
 
 ## Find a queue with room for your job
 
-Compare clusters under **全部服务器** (All servers), then click a server to see its Slurm partitions or LSF queues. Check idle nodes and available CPUs, GPUs or DCUs. Expand **节点配置** (Node configuration) to compare sockets, cores per socket and accelerator models where available. Click a queue name to see its jobs.
+Compare clusters under **All Servers**, then click a server to see its Slurm partitions or LSF queues. Check idle nodes and available CPUs, GPUs or DCUs. Expand **Node configuration** to compare sockets, cores per socket and accelerator models where available. Click a queue name to see its jobs.
 
 In the example below, `short` and `debug` each have 64 CPUs available. On `short`, those CPUs are spread across two 32-core nodes. On `debug`, one 64-core node is idle. Of the two queues, only `debug` has the right node size for a job that needs 64 cores on a single node.
 
-![Queue status, idle nodes and available CPU and GPU resources on a simulated cluster](./images/queues-resources.png)
+![Queue status, idle nodes and available CPU and GPU resources on a simulated cluster](./images/queues-resources-en.png)
 
 ## Follow each calculation with progress plots
 
@@ -60,7 +72,7 @@ The running and queued counts cover jobs visible to your account. The monitoring
 
 Expand a job to see its directories or array elements. Compare settings, curves and results across runs and export a CSV. Groups that track submissions in Notion can also [sync running jobs in read-only mode](./GUIDE.en.md#optional-read-only-notion-sync).
 
-![Four VASP jobs with the maximum force curve for the selected calculation](./images/vasp-monitor.png)
+![Four VASP jobs with the maximum force curve for the selected calculation](./images/vasp-monitor-en.png)
 
 In the example, the latest electronic step took 3.42 seconds. At ionic step 25 the maximum force is 0.042 eV/Å, still **40% above** the 0.03 eV/Å target. [Inspect the last five steps](./GUIDE.en.md#assess-vasp-progress) to see whether the force is still falling.
 
@@ -69,11 +81,11 @@ In the example, the latest electronic step took 3.42 seconds. At ionic step 25 t
 Double-click a server name to open a terminal. Right-click a tab to split the view horizontally or vertically. Review and edit multiple lines before pasting them together or sending them one by one. The bottom bar shows average latency for the active SSH connection.
 
 - **Upload inputs.** Drag `INCAR`, `POSCAR` or an entire calculation folder from your computer into the remote file manager.
-- **Download results.** Click the folder icon on a task row, select `CONTCAR` and `OUTCAR` or an entire directory, then click **下载** (Download) to choose where to save them. On Windows you can also drag the selection into a folder in File Explorer.
+- **Download results.** Click the folder icon on a task row, select `CONTCAR` and `OUTCAR` or an entire directory, then click **Download** to choose where to save them. On Windows you can also drag the selection into a folder in File Explorer.
 - **Follow the terminal.** After changing directories in the terminal, click the crosshair in the file manager to open the same path. When transferring a single large file, you can pause and verify partial data before resuming.
 - **Inspect results.** File modification times include seconds. Double-click a supported image, PDF or Office document to open a temporary copy in your default app. Edits stay local.
 
-![Terminal and SFTP file manager open in the same remote calculation directory](./images/terminal-files.png)
+![File actions next to the monitored VASP calculation in the English interface](./images/terminal-files-en.png)
 
 These screenshots use a simulated cluster and sample calculations. SSH, queue queries and SFTP transfers work independently. You or your institution must provide the calculation software and any required licenses.
 
@@ -83,4 +95,4 @@ Choose the package for your system and its matching `.sha256` file on the [relea
 
 ResearchSSH is free to download and use. Its source code is private. See the [third-party notices](./THIRD-PARTY-NOTICES.txt) for component licenses.
 
-The [English guide](./GUIDE.en.md) pairs each instruction with the corresponding Chinese control. For help, [open an issue](https://github.com/maoxl123/ResearchSSH/issues) with your version and steps to reproduce the problem. Remove hostnames, usernames, credentials and unpublished research data first.
+The [English guide](./GUIDE.en.md) covers setup, job monitoring, file transfers and keyboard shortcuts. For help, [open an issue](https://github.com/maoxl123/ResearchSSH/issues) with your version and steps to reproduce the problem. Remove hostnames, usernames, credentials and unpublished research data first.
